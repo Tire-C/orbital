@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="it" class="h-full">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Orbital Pro Advanced - Distributore Elettronico</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Font (Inter) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+  
+  <style>
+    /* Applicazione del font e dello stile di selezione */
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #0b0f19; /* bg-[#0b0f19] */
+    }
+    ::selection {
+      background-color: rgba(6, 182, 212, 0.3); /* selection:bg-cyan-500/30 */
+    }
+    
+    /* Animazioni personalizzate */
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    
+    @keyframes zoomIn {
+      from { transform: scale(0.9); }
+      to { transform: scale(1); }
+    }
+
+    .animate-fade-in-zoom-in {
+      animation: fadeIn 0.7s ease-out, zoomIn 0.7s ease-out;
+    }
+    
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+
+<body class="min-h-screen text-slate-200 flex flex-col">
+
+  <!-- Navbar Pro -->
+  <nav class="border-b border-slate-800/60 bg-[#0b0f19]/80 backdrop-blur-xl sticky top-0 z-50">
+    <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-8 h-8 bg-gradient-to-br from-cyan-500 to-blue-600 rounded-lg flex items-center justify-center shadow-lg shadow-cyan-500/20">
+          <!-- Icona Atom -->
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-white w-5 h-5"><circle cx="12" cy="12" r="1"/><path d="M20.2 20.2c2.04-2.03.02-5.06-1.41-6.5C17.36 12.26 14.34 10.24 12 10c-2.34.24-5.36 2.26-6.79 3.7-1.43 1.44-3.45 4.47-1.41 6.5 2.03 2.04 5.06.02 6.5-1.41C11.74 17.36 11.76 14.34 12 12c.24-2.34 2.26-5.36 3.7-6.79 1.44-1.43 4.47-3.45 6.5-1.41C24.24 5.83 22.22 8.86 20.8 10.3c-1.44 1.43-4.46 3.45-6.8 3.7-2.34-.24-5.36-2.26-6.79-3.7-1.43-1.44-3.45-4.47-1.41-6.5 2.03-2.04 5.06-.02 6.5 1.41C10.26 6.64 10.24 9.66 10 12c-.24 2.34-2.26 5.36-3.7 6.79-1.43 1.44-4.47 3.45-6.5 1.41-2.04-2.03-.02-5.06 1.41-6.5C2.64 12.26 5.66 10.24 8 10c2.34-.24 5.36-2.26 6.79-3.7 1.43-1.44 3.45-4.47 1.41-6.5-2.03-2.04-5.06-.02-6.5 1.41C8.26 1.36 8.24 4.38 8 7c-.24 2.34-2.26 5.36-3.7 6.79C2.87 15.22.85 18.25 2.88 20.27c2.03 2.03 5.06.01 6.5-1.42C10.82 17.41 11.76 14.34 12 12c.24-2.34 2.26-5.36 3.7-6.79 1.43-1.44 3.45-4.47 1.41-6.5z"/></svg>
+        </div>
+        <span class="text-lg font-bold tracking-tight text-white">Orbital<span class="text-cyan-400 font-light">Pro</span></span>
+      </div>
+      <div class="flex items-center gap-2 text-xs font-mono text-slate-500 bg-slate-900/50 px-3 py-1 rounded-full border border-slate-800">
+        <div class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></div>
+        ENGINE ONLINE
+      </div>
+    </div>
+  </nav>
+
+  <main class="flex-1 max-w-6xl mx-auto w-full p-4 lg:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6">
+    
+    <!-- COLONNA SINISTRA: INPUT & DATI MACRO -->
+    <div class="lg:col-span-5 space-y-6">
+      
+      <!-- Card Input -->
+      <div class="bg-slate-900/40 border border-slate-800 rounded-2xl p-6 backdrop-blur-sm shadow-2xl">
+        <label class="text-xs font-bold text-cyan-500 uppercase tracking-widest mb-4 flex items-center gap-2">
+          <!-- Icona FlaskConical -->
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4"><path d="M10 2v7.3a5 5 0 0 1-2 4V18a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-4.7a5 5 0 0 1-2-4V2"/><path d="M6 22h12"/></svg>
+          Configurazione Input
+        </label>
+        
+        <div class="flex gap-4">
+          <div class="relative flex-1">
+            <input
+              type="number"
+              id="electron-input"
+              placeholder="Numero (Z)"
+              class="w-full bg-slate-950 border border-slate-700 text-white text-4xl font-light p-4 rounded-xl focus:ring-2 focus:ring-cyan-500/50 focus:border-cyan-500 outline-none transition-all placeholder:text-slate-800 font-mono"
+              autofocus
+            />
+            <span class="absolute right-4 top-1/2 -translate-y-1/2 text-slate-600 font-mono text-sm">e⁻</span>
+          </div>
+          <button 
+            id="calculate-button"
+            class="bg-cyan-600 hover:bg-cyan-500 text-white px-6 rounded-xl shadow-lg shadow-cyan-900/40 transition-all active:scale-95 flex items-center justify-center"
+          >
+            <!-- Icona ChevronRight -->
+            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-8 h-8"><path d="m9 18 6-6-6-6"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Card Elemento (Risultato Macro) -->
+      <div id="result-card" class="bg-gradient-to-br from-slate-900 to-slate-900 border border-slate-800 rounded-2xl p-0 overflow-hidden transition-all duration-500 opacity-50 grayscale">
+        <div id="result-card-content" class="min-h-[20rem] flex flex-col items-center justify-center text-slate-700 p-8 text-center">
+          <!-- Icona RefreshCw -->
+          <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-12 h-12 mb-4 opacity-20"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M21 21v-5h-5"/></svg>
+          <p class="text-sm uppercase tracking-widest">In attesa di input</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- COLONNA DESTRA: VISUALIZZAZIONE & TABELLA -->
+    <div class="lg:col-span-7 space-y-6">
+      
+      <!-- Visualizzatore Modello -->
+      <div class="bg-[#0f1420] rounded-2xl border border-slate-800 relative flex items-center justify-center overflow-hidden min-h-[320px]">
+        <!-- Background Grid tecnica -->
+        <div class="absolute inset-0 opacity-20" style="background-image: radial-gradient(#334155 1px, transparent 1px); background-size: 20px 20px;"></div>
+        
+        <div class="absolute top-4 left-4 z-10 bg-slate-900/80 backdrop-blur px-3 py-1 rounded-full border border-slate-700 flex items-center gap-2">
+          <!-- Icona Activity -->
+          <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-3 h-3 text-emerald-400"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          <span class="text-[10px] font-bold uppercase text-slate-300">Live Model</span>
+        </div>
+
+        <div id="bohr-model-container" class="text-slate-600 text-sm font-mono">
+          SISTEMA STANDBY
+        </div>
+      </div>
+
+      <!-- TABELLA LIVELLI (Richiesta Core) -->
+      <div class="bg-slate-900/60 border border-slate-800 rounded-2xl overflow-hidden shadow-xl backdrop-blur-md">
+        <div class="p-4 bg-slate-900/80 border-b border-slate-800 flex justify-between items-center">
+          <div class="flex items-center gap-2">
+            <!-- Icona Layers -->
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4 text-cyan-400"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+            <span class="text-sm font-bold text-white uppercase tracking-wider">Distribuzione Sottolivelli</span>
+          </div>
+          <span id="table-z-label" class="text-xs text-slate-500 font-mono"></span>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="text-xs uppercase text-slate-500 font-semibold border-b border-slate-800 bg-slate-950/30">
+                <th class="p-3 pl-6">Livello</th>
+                <th class="p-3 text-center">Guscio</th>
+                <th class="p-3 w-1/2">Occupazione Sottolivelli</th>
+                <th class="p-3 pr-6 text-right">Tot. Guscio</th>
+              </tr>
+            </thead>
+            <tbody id="shell-table-body" class="text-sm divide-y divide-slate-800/40">
+              <!-- Righe generate da JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </main>
+  
+  <script>
+    // --- COSTANTI SCIENTIFICHE E DATI ---
+
+    const AUFBAU_ORDER = [
+      { n: 1, l: 's', cap: 2 }, { n: 2, l: 's', cap: 2 }, { n: 2, l: 'p', cap: 6 },
+      { n: 3, l: 's', cap: 2 }, { n: 3, l: 'p', cap: 6 }, { n: 4, l: 's', cap: 2 },
+      { n: 3, l: 'd', cap: 10 }, { n: 4, l: 'p', cap: 6 }, { n: 5, l: 's', cap: 2 },
+      { n: 4, l: 'd', cap: 10 }, { n: 5, l: 'p', cap: 6 }, { n: 6, l: 's', cap: 2 },
+      { n: 4, l: 'f', cap: 14 }, { n: 5, l: 'd', cap: 10 }, { n: 6, l: 'p', cap: 6 },
+      { n: 7, l: 's', cap: 2 }, { n: 5, l: 'f', cap: 14 }, { n: 6, l: 'd', cap: 10 },
+      { n: 7, l: 'p', cap: 6 }
+    ];
+    
+    // Mappa Gas Nobili per notazione ridotta
+    const NOBLE_GASES = {
+        118: { sym: 'Og', z: 118 }, 86: { sym: 'Rn', z: 86 }, 54: { sym: 'Xe', z: 54 },
+        36: { sym: 'Kr', z: 36 }, 18: { sym: 'Ar', z: 18 }, 10: { sym: 'Ne', z: 10 },
+        2: { sym: 'He', z: 2 }, 0: { sym: '', z: 0 } // Base case
+    };
+    
+    // Eccezioni alla regola dell'Aufbau
+    const AUFBAU_EXCEPTIONS = {
+        24: { '4s': 1, '3d': 5 },  // Cr
+        29: { '4s': 1, '3d': 10 }, // Cu
+        41: { '5s': 1, '4d': 4 },  // Nb
+        42: { '5s': 1, '4d': 5 },  // Mo
+        44: { '5s': 1, '4d': 7 },  // Ru
+        45: { '5s': 1, '4d': 8 },  // Rh
+        46: { '5s': 0, '4d': 10 }, // Pd
+        47: { '5s': 1, '4d': 10 }, // Ag
+        57: { '6s': 2, '5d': 1 },  // La
+        58: { '6s': 2, '4f': 1, '5d': 1 }, // Ce
+        64: { '6s': 2, '4f': 7, '5d': 1 }, // Gd
+        78: { '6s': 1, '5d': 9 },  // Pt
+        79: { '6s': 1, '5d': 10 }, // Au
+        89: { '7s': 2, '6d': 1 },  // Ac
+        90: { '7s': 2, '6d': 2 },  // Th
+        91: { '7s': 2, '5f': 2, '6d': 1 }, // Pa
+        92: { '7s': 2, '5f': 3, '6d': 1 }, // U
+        93: { '7s': 2, '5f': 4, '6d': 1 }, // Np
+        96: { '7s': 2, '5f': 7, '6d': 1 }, // Cm
+    };
+
+    const SHELL_LABELS = ['K', 'L', 'M', 'N', 'O', 'P', 'Q'];
+
+    const ELEMENT_DATA = {
+      1: { sym: "H", name: "Idrogeno" }, 2: { sym: "He", name: "Elio" }, 6: { sym: "C", name: "Carbonio" },
+      7: { sym: "N", name: "Azoto" }, 8: { sym: "O", name: "Ossigeno" }, 11: { sym: "Na", name: "Sodio" },
+      17: { sym: "Cl", name: "Cloro" }, 19: { sym: "K", name: "Potassio" }, 20: { sym: "Ca", name: "Calcio" },
+      26: { sym: "Fe", name: "Ferro" }, 29: { sym: "Cu", name: "Rame" }, 47: { sym: "Ag", name: "Argento" },
+      79: { sym: "Au", name: "Oro" }, 80: { sym: "Hg", name: "Mercurio" }, 92: { sym: "U", name: "Uranio" }
+    };
+    
+    // --- STATO GLOBALE ---
+    let currentResult = null;
+    
+    // --- RIFERIMENTI DOM ---
+    const inputEl = document.getElementById('electron-input');
+    const calculateBtn = document.getElementById('calculate-button');
+    const resultCard = document.getElementById('result-card');
+    const resultCardContent = document.getElementById('result-card-content');
+    const bohrModelContainer = document.getElementById('bohr-model-container');
+    const shellTableBody = document.getElementById('shell-table-body');
+    const tableZLabel = document.getElementById('table-z-label');
+
+    // --- FUNZIONE DI CALCOLO PRINCIPALE ---
+    
+    function calculate(z) {
+      if (!z || z <= 0 || z > 118) {
+        resetUI();
+        return;
+      }
+
+      let remaining = z;
+      const shellCounts = Array(7).fill(0); // Totale per guscio [n-1]
+      const subshellCounts = {}; // Dettaglio per sottolivello {'1s': 2, ...}
+      
+      // 1. Riempimento Aufbau standard
+      for (let orbital of AUFBAU_ORDER) {
+        if (remaining <= 0) break;
+        const subshellKey = `${orbital.n}${orbital.l}`;
+        const fill = Math.min(remaining, orbital.cap);
+        
+        subshellCounts[subshellKey] = fill;
+        shellCounts[orbital.n - 1] += fill;
+        
+        remaining -= fill;
+      }
+
+      // 2. Applicare Eccezioni (sovrascrive il riempimento standard)
+      if (AUFBAU_EXCEPTIONS[z]) {
+          const exceptions = AUFBAU_EXCEPTIONS[z]; // es: { '4s': 1, '3d': 5 }
+          
+          for (let subshellKey in exceptions) {
+              const n = parseInt(subshellKey[0]);
+              if (isNaN(n) || n < 1 || n > 7) continue;
+
+              // 1. Sottrai il valore Aufbau (se esiste) dal totale del guscio
+              const aufbauFill = subshellCounts[subshellKey] || 0;
+              shellCounts[n - 1] -= aufbauFill;
+              
+              // 2. Aggiungi il valore corretto (eccezione) al totale del guscio
+              const exceptionFill = exceptions[subshellKey];
+              shellCounts[n - 1] += exceptionFill;
+              
+              // 3. Imposta (sovrascrivi) il conteggio del sottolivello
+              subshellCounts[subshellKey] = exceptionFill;
+          }
+      }
+
+      // 3. Generare stringa configurazione completa (basata su subshellCounts corretti)
+      let configStringParts = [];
+      for (let orbital of AUFBAU_ORDER) {
+           const subshellKey = `${orbital.n}${orbital.l}`;
+           const fill = subshellCounts[subshellKey];
+           if (fill > 0) {
+               configStringParts.push(`${subshellKey}<sup>${fill}</sup>`);
+           }
+      }
+      const configHtml = configStringParts.join(' ');
+
+      // 4. Trovare Gas Nobile precedente
+      const nobleGasKey = Object.keys(NOBLE_GASES)
+                                .map(Number)
+                                .sort((a, b) => b - a)
+                                .find(gasZ => gasZ < z);
+      const nobleGas = NOBLE_GASES[nobleGasKey || 0]; // Gestisci Z bassi
+      
+      // 5. Generare stringa configurazione ridotta
+      let shortConfigHtml = `[${nobleGas.sym}] `;
+      
+      // Troviamo l'indice dell'ultimo orbitale del gas nobile in ordine Aufbau
+      let nobleGasLastOrbitalIndex = -1;
+      if (nobleGas.z > 0) {
+          let tempZ = nobleGas.z;
+          // Calcoliamo la config del gas nobile (gestendo eccezioni se ne avesse)
+          // Semplificazione: assumiamo che i gas nobili seguano Aufbau
+          for (let i = 0; i < AUFBAU_ORDER.length; i++) {
+              tempZ -= AUFBAU_ORDER[i].cap;
+              if (tempZ <= 0) {
+                  nobleGasLastOrbitalIndex = i;
+                  break;
+              }
+          }
+      }
+      
+      const keysToShow = [];
+      for (let i = 0; i < AUFBAU_ORDER.length; i++) {
+          const orbital = AUFBAU_ORDER[i];
+          const subshellKey = `${orbital.n}${orbital.l}`;
+          const fill = subshellCounts[subshellKey];
+          
+          // Se l'indice dell'orbitale corrente è > quello del gas nobile E ha elettroni
+          if (fill > 0 && i > nobleGasLastOrbitalIndex) {
+              keysToShow.push({key: subshellKey, fill: fill, index: i});
+          }
+      }
+      
+      // Ordina i tasti da mostrare in base all'ordine Aufbau (già fatto, ma per sicurezza)
+      keysToShow.sort((a, b) => a.index - b.index);
+      shortConfigHtml += keysToShow.map(k => `${k.key}<sup>${k.fill}</sup>`).join(' ');
+
+      // Salva il risultato
+      currentResult = {
+        z: z,
+        shells: shellCounts, // Totale per [n]
+        subshells: subshellCounts, // Dettaglio per {'1s': 2, ...}
+        configHtml: configHtml.trim(),
+        shortConfigHtml: shortConfigHtml.trim(),
+        element: ELEMENT_DATA[z] || { sym: (ELEMENT_DATA[z]?.sym || "E"), name: `Elemento ${z}` }
+      };
+      
+      updateUI();
+    }
+    
+    // --- FUNZIONI DI AGGIORNAMENTO UI ---
+    
+    function updateUI() {
+      if (!currentResult) {
+        resetUI();
+        return;
+      }
+      
+      renderResultCard();
+      renderBohrModel();
+      renderShellTable();
+      
+      // Animazioni
+      resultCard.classList.remove('opacity-50', 'grayscale');
+      bohrModelContainer.classList.add('animate-fade-in-zoom-in');
+      setTimeout(() => bohrModelContainer.classList.remove('animate-fade-in-zoom-in'), 700);
+    }
+    
+    function resetUI() {
+      currentResult = null;
+      
+      // Resetta Card
+      resultCard.classList.add('opacity-50', 'grayscale');
+      resultCardContent.innerHTML = `
+        <div class="min-h-[20rem] flex flex-col items-center justify-center text-slate-700 p-8 text-center">
+          <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-12 h-12 mb-4 opacity-20"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M21 21v-5h-5"/></svg>
+          <p class="text-sm uppercase tracking-widest">In attesa di input</p>
+        </div>`;
+        
+      // Resetta Bohr
+      bohrModelContainer.innerHTML = `<div class="text-slate-600 text-sm font-mono">SISTEMA STANDBY</div>`;
+      
+      // Resetta Tabella
+      tableZLabel.textContent = '';
+      renderShellTable(); // Chiama per renderizzare la tabella vuota
+    }
+    
+    function renderResultCard() {
+      const { z, element, configHtml, shortConfigHtml } = currentResult;
+      
+      resultCardContent.innerHTML = `
+        <div class="relative p-8 flex flex-col items-center text-center animate-fade-in-zoom-in">
+          <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-cyan-500 via-blue-500 to-purple-500"></div>
+          <div class="w-32 h-32 bg-slate-800/50 rounded-2xl border border-slate-700 flex items-center justify-center mb-4 shadow-inner relative group">
+            <span class="text-7xl font-bold text-transparent bg-clip-text bg-gradient-to-br from-white to-slate-400 group-hover:scale-110 transition-transform duration-300 cursor-default">
+              ${element.sym}
+            </span>
+            <div class="absolute top-2 left-3 text-lg font-mono text-slate-500">${z}</div>
+          </div>
+          <h2 class="text-2xl font-bold text-white mb-1">${element.name}</h2>
+          
+          <!-- NUOVA SEZIONE PER CONFIGURAZIONI -->
+          <div class="mt-6 w-full space-y-4">
+            
+            <!-- Configurazione Ridotta (Professionale) -->
+            <div>
+              <p class="text-slate-400 text-xs font-medium uppercase tracking-wide mb-2">Notazione Gas Nobile</p>
+              <div class="w-full bg-slate-950/80 p-3 rounded-lg border border-slate-800/80 font-mono text-cyan-400 text-sm flex flex-wrap justify-center gap-x-2 gap-y-1 shadow-inner">
+                ${shortConfigHtml || '&nbsp;'}
+              </div>
+            </div>
+            
+            <!-- Configurazione Completa -->
+            <div>
+              <p class="text-slate-400 text-xs font-medium uppercase tracking-wide mb-2">Configurazione Completa</p>
+              <div class="w-full bg-slate-950/80 p-3 rounded-lg border border-slate-800/80 font-mono text-cyan-400 text-xs flex flex-wrap justify-center gap-x-2 gap-y-1 shadow-inner">
+                ${configHtml}
+              </div>
+            </div>
+            
+          </div>
+        </div>
+      `;
+    }
+    
+    function renderBohrModel() {
+      // Il modello di Bohr è una visualizzazione a "gusci", quindi usiamo i totali
+      const { shells, z } = currentResult;
+      let html = `
+        <div class="relative w-[280px] h-[280px] flex items-center justify-center my-4">
+          <!-- Nucleo -->
+          <div class="absolute z-20 w-8 h-8 rounded-full bg-gradient-to-br from-cyan-400 to-blue-600 shadow-[0_0_20px_rgba(6,182,212,0.6)] flex items-center justify-center animate-pulse">
+              <span class="text-[10px] font-bold text-white">Z+${z}</span>
+          </div>
+      `;
+      
+      shells.forEach((count, i) => {
+        if (count === 0) return;
+        const size = 60 + (i * 35); // Diametro
+        const duration = 10 + i * 5; // Velocità
+        
+        html += `
+          <div class="absolute rounded-full border border-slate-700/60 shadow-[0_0_5px_rgba(255,255,255,0.05)]"
+               style="width: ${size}px; height: ${size}px; animation: spin ${duration}s linear infinite;">
+        `;
+        
+        // Elettroni
+        for(let eIdx = 0; eIdx < count; eIdx++) {
+          const angle = (eIdx / count) * 360;
+          html += `
+            <div class="absolute w-2 h-2 bg-cyan-300 rounded-full shadow-[0_0_8px_rgba(103,232,249,0.8)]"
+                 style="top: 50%; left: 50%; transform: rotate(${angle}deg) translate(${size / 2}px) rotate(-${angle}deg);">
+            </div>
+          `;
+        }
+        
+        html += `</div>`; // Chiudi guscio
+      });
+      
+      html += `</div>`; // Chiudi container
+      bohrModelContainer.innerHTML = html;
+    }
+    
+    function renderShellTable() {
+      shellTableBody.innerHTML = ''; // Pulisci
+      
+      const shells = currentResult ? currentResult.shells : Array(7).fill(0);
+      const subshells = currentResult ? currentResult.subshells : {};
+      const z = currentResult ? currentResult.z : null;
+      
+      tableZLabel.textContent = z ? `Z = ${z}` : '';
+      
+      let lastIndex = -1; // Indice (0-6) dell'ultimo guscio
+      if (currentResult) {
+          lastIndex = shells.map((c, idx) => c > 0 ? idx : -1).reduce((acc, curr) => Math.max(acc, curr), -1);
+      }
+      
+      const subshellTypes = ['s', 'p', 'd', 'f'];
+      const subshellCaps = { 's': 2, 'p': 6, 'd': 10, 'f': 14 };
+      
+      let tableHtml = '';
+      
+      for (let n = 1; n <= 7; n++) {
+        const count = shells[n-1]; // Totale elettroni nel guscio n
+        const isActive = count > 0;
+        const isValence = (n-1 === lastIndex);
+        
+        const trClass = isActive ? 'text-slate-200' : 'text-slate-600';
+        const countClass = isActive ? 'text-white font-bold' : 'text-slate-700';
+        
+        // --- NUOVA LOGICA SOTTOLIVELLI ---
+        let subshellHtml = '<div class="flex flex-wrap gap-x-3 gap-y-2 items-center py-1">';
+        
+        if (!isActive) {
+             subshellHtml += `<div class="h-2 w-full bg-slate-800/10 rounded-full"></div>`;
+        } else {
+            let hasContent = false;
+            for (const type of subshellTypes) {
+                const maxCap = subshellCaps[type];
+                
+                let l_val = 0;
+                if(type === 'p') l_val = 1;
+                if(type === 'd') l_val = 2;
+                if(type === 'f') l_val = 3;
+                
+                if (n > l_val) { // Il sottolivello esiste (es: 1p, 2d non esistono)
+                    const subshellKey = `${n}${type}`;
+                    const subCount = subshells[subshellKey] || 0;
+                    
+                    if (subCount > 0) { // Mostra solo se riempito
+                         hasContent = true;
+                         subshellHtml += `
+                            <div class="flex items-center gap-1 font-mono text-xs">
+                                <span class="text-slate-500 w-6 text-right">${subshellKey}</span>
+                                <div class="h-2 w-16 bg-slate-800 rounded-full overflow-hidden relative" title="${subCount}/${maxCap}">
+                                    <div class="h-full ${isValence ? 'bg-amber-500' : 'bg-cyan-500'} transition-all duration-500" style="width: ${(subCount / maxCap) * 100}%"></div>
+                                </div>
+                                <span class="text-white w-4">${subCount}</span>
+                            </div>
+                         `;
+                    }
+                }
+            }
+            if (!hasContent) {
+                 subshellHtml += `<div class="h-2 w-full bg-slate-800/10 rounded-full"></div>`;
+            }
+        }
+        subshellHtml += '</div>';
+        // --- FINE NUOVA LOGICA ---
+        
+        tableHtml += `
+          <tr class="group transition-colors hover:bg-slate-800/30 ${trClass}">
+            <td class="p-3 pl-6 font-mono text-slate-500 align-top pt-4">${n}</td>
+            <td class="p-3 text-center font-bold text-cyan-500/70 align-top pt-4">${SHELL_LABELS[n-1]}</td>
+            <td class="p-3">
+              ${subshellHtml}
+              ${isValence ? '<span class="text-[9px] uppercase text-amber-500 font-bold tracking-wider mt-1 block">Guscio di Valenza</span>' : ''}
+            </td>
+            <td class="p-3 pr-6 text-right align-top pt-4">
+              <span class="font-mono text-lg ${countClass}">
+                ${count}
+              </span>
+            </td>
+          </tr>
+        `;
+      }
+      
+      shellTableBody.innerHTML = tableHtml;
+    }
+
+    // --- HANDLER EVENTI ---
+    
+    function handleCalculateClick() {
+      calculate(parseInt(inputEl.value, 10));
+    }
+    
+    function handleInputKeydown(e) {
+      if (e.key === 'Enter') {
+        // Impedisce l'azione predefinita del tasto Invio (es. invio form)
+        e.preventDefault(); 
+        handleCalculateClick();
+      }
+    }
+
+    // --- INIZIALIZZAZIONE ---
+    
+    calculateBtn.addEventListener('click', handleCalculateClick);
+    inputEl.addEventListener('keydown', handleInputKeydown);
+    
+    // Renderizza lo stato iniziale (vuoto)
+    renderShellTable();
+    
+  </script>
+</body>
+</html>
