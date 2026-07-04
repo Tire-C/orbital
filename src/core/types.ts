@@ -1,6 +1,24 @@
 /** Subshell letter (orbital angular momentum). */
 export type SubshellLetter = 's' | 'p' | 'd' | 'f';
 
+/** Standard state at 25 °C. */
+export type StandardState = 'solid' | 'liquid' | 'gas';
+
+/** Extended physical properties (see element-data.ts). */
+export interface ElementData {
+  state: StandardState | null;
+  meltK: number | null;
+  boilK: number | null;
+  /** g/cm³ for solids/liquids, g/L for gases. */
+  density: number | null;
+  /** First ionization energy, kJ/mol. */
+  ionizationFirst: number | null;
+  /** Electron affinity, kJ/mol. */
+  electronAffinity: number | null;
+  /** Year or discoverer (as recorded by the source dataset). */
+  discovery: string | null;
+}
+
 /** Chemical category (neutral key, translated by the i18n layer). */
 export type Category =
   | 'alkali-metal'
