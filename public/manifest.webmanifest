@@ -1,0 +1,13 @@
+{
+  "name": "Orbital Pro — Atomic Structure Lab",
+  "short_name": "Orbital Pro",
+  "description": "Interactive lab for electron configuration, shells, the Aufbau principle and the Bohr model of all 118 elements.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#050505",
+  "theme_color": "#050505",
+  "categories": ["education", "science", "reference"],
+  "icons": [{ "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

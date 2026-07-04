@@ -2,9 +2,12 @@ import { el, mount } from './dom';
 import { formatConfiguration, getConfiguration } from '../core/configuration';
 import { MADELUNG_ORDER } from '../core/constants';
 import { getElement } from '../core/elements';
+import { ionLabel } from '../core/ions';
+import { oxidationStates } from '../core/oxidation';
 import { elementName, t } from '../i18n';
 
-type QuestionKind = 'config' | 'nextSubshell' | 'valence';
+type QuestionKind = 'config' | 'nextSubshell' | 'valence' | 'ion';
+type Difficulty = 'easy' | 'hard';
 
 interface Question {
   prompt: string;
@@ -12,12 +15,40 @@ interface Question {
   answer: string;
 }
 
+const BEST_KEY = 'orbitalpro.quizBest';
+const QUESTION_SECONDS = 15;
+
 let host: HTMLElement | null = null;
 let score = 0;
 let streak = 0;
+let best = readBest();
+let difficulty: Difficulty = 'easy';
+let timed = false;
 let answered = false;
 let lastCorrect = false;
+let chosen: string | null = null;
 let question: Question | null = null;
+let timerId: number | undefined;
+let timeLeft = 0;
+
+function readBest(): number {
+  try {
+    return Number(localStorage.getItem(BEST_KEY)) || 0;
+  } catch {
+    return 0;
+  }
+}
+function saveBest(): void {
+  try {
+    localStorage.setItem(BEST_KEY, String(best));
+  } catch {
+    /* ignore */
+  }
+}
+
+function maxZ(): number {
+  return difficulty === 'easy' ? 36 : 86;
+}
 
 function randInt(max: number): number {
   return Math.floor(Math.random() * max);
@@ -47,16 +78,13 @@ function pickDistinct(count: number, exclude: Set<string>, gen: () => string): s
 }
 
 function makeConfigQuestion(): Question {
-  const z = randInt(86) + 1; // 1..86, well-characterised elements
+  const m = maxZ();
+  const z = randInt(m) + 1;
   const answer = elementName(z);
   const config = formatConfiguration(getConfiguration(z), { order: 'display', noble: true });
   const exclude = new Set<string>([answer]);
-  const distractors = pickDistinct(3, exclude, () => elementName(randInt(86) + 1));
-  return {
-    prompt: t('quiz.qConfig', { config }),
-    options: shuffle([answer, ...distractors]),
-    answer,
-  };
+  const distractors = pickDistinct(3, exclude, () => elementName(randInt(m) + 1));
+  return { prompt: t('quiz.qConfig', { config }), options: shuffle([answer, ...distractors]), answer };
 }
 
 function makeNextSubshellQuestion(): Question {
@@ -77,15 +105,14 @@ function makeNextSubshellQuestion(): Question {
 }
 
 function makeValenceQuestion(): Question {
-  // Main groups: clear, teachable valence
   const mainGroup = [1, 2, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18];
-  let z = randInt(54) + 1;
+  const m = maxZ();
+  let z = randInt(m) + 1;
   let guard = 0;
   while (getElement(z).group !== null && !mainGroup.includes(getElement(z).group!) && guard < 50) {
-    z = randInt(54) + 1;
+    z = randInt(m) + 1;
     guard++;
   }
-  const e = getElement(z);
   const v = getConfiguration(z).valenceElectrons;
   const answer = String(v);
   const exclude = new Set<string>([answer]);
@@ -96,90 +123,178 @@ function makeValenceQuestion(): Question {
     return candidate >= 1 && candidate <= 8 ? String(candidate) : String(randInt(8) + 1);
   });
   return {
-    prompt: t('quiz.qValence', { name: elementName(z), symbol: e.symbol }),
+    prompt: t('quiz.qValence', { name: elementName(z), symbol: getElement(z).symbol }),
     options: shuffle([answer, ...distractors]),
     answer,
   };
 }
 
+function makeIonQuestion(): Question {
+  const m = maxZ();
+  const candidates: number[] = [];
+  for (let z = 1; z <= m; z++) if (oxidationStates(z).length) candidates.push(z);
+  const z = candidates[randInt(candidates.length)];
+  const states = oxidationStates(z);
+  const charge = states[randInt(states.length)];
+  const ion = ionLabel(getElement(z).symbol, charge);
+  const answer = String(z - charge);
+  const exclude = new Set<string>([answer]);
+  const distractors = pickDistinct(3, exclude, () => {
+    const delta = randInt(5) + 1;
+    const sign = randInt(2) === 0 ? -1 : 1;
+    const c = z - charge + sign * delta;
+    return c >= 1 ? String(c) : String(z + randInt(5) + 1);
+  });
+  return { prompt: t('quiz.qIonElectrons', { ion }), options: shuffle([answer, ...distractors]), answer };
+}
+
+function clearTimer(): void {
+  window.clearInterval(timerId);
+  timerId = undefined;
+}
+
+function startTimer(): void {
+  clearTimer();
+  if (!timed) return;
+  timeLeft = QUESTION_SECONDS;
+  timerId = window.setInterval(() => {
+    timeLeft -= 1;
+    if (timeLeft <= 0) {
+      clearTimer();
+      resolveTimeout();
+    } else {
+      draw();
+    }
+  }, 1000);
+}
+
 function nextQuestion(): void {
   answered = false;
-  const kind: QuestionKind = (['config', 'nextSubshell', 'valence'] as const)[randInt(3)];
+  chosen = null;
+  const kinds: QuestionKind[] = ['config', 'nextSubshell', 'valence', 'ion'];
+  const kind = kinds[randInt(kinds.length)];
   question =
     kind === 'config'
       ? makeConfigQuestion()
       : kind === 'nextSubshell'
         ? makeNextSubshellQuestion()
-        : makeValenceQuestion();
+        : kind === 'valence'
+          ? makeValenceQuestion()
+          : makeIonQuestion();
+  startTimer();
   draw();
 }
 
-function onAnswer(choice: string, buttons: HTMLButtonElement[]): void {
-  if (answered || !question) return;
+function registerResult(correct: boolean): void {
   answered = true;
-  lastCorrect = choice === question.answer;
-  if (lastCorrect) {
-    score++;
-    streak++;
+  lastCorrect = correct;
+  clearTimer();
+  if (correct) {
+    score += 1;
+    streak += 1;
+    if (score > best) {
+      best = score;
+      saveBest();
+    }
   } else {
     streak = 0;
   }
-  for (const b of buttons) {
-    const val = b.dataset.value!;
-    b.disabled = true;
-    if (val === question.answer) {
-      b.style.borderColor = '#22c55e';
-      b.style.background = 'color-mix(in srgb, #22c55e 15%, transparent)';
-    } else if (val === choice) {
-      b.style.borderColor = '#ef4444';
-      b.style.background = 'color-mix(in srgb, #ef4444 15%, transparent)';
-    }
-  }
+}
+
+function onAnswer(choice: string): void {
+  if (answered || !question) return;
+  chosen = choice;
+  registerResult(choice === question.answer);
   draw();
+}
+
+function resolveTimeout(): void {
+  if (answered) return;
+  chosen = null;
+  registerResult(false);
+  draw();
+}
+
+function pill(label: string, active: boolean, onClick: () => void): HTMLButtonElement {
+  const b = el('button', {
+    type: 'button',
+    class: `rounded-lg border px-3 py-1.5 text-[10px] font-bold uppercase tracking-wide transition-colors ${
+      active ? 'border-accent bg-accent text-white' : 'border-lab-700 text-lab-muted hover:text-white'
+    }`,
+    'aria-pressed': active ? 'true' : 'false',
+    text: label,
+  }) as HTMLButtonElement;
+  b.addEventListener('click', onClick);
+  return b;
 }
 
 function draw(): void {
   if (!host || !question) return;
   const q = question;
 
-  const scoreBar = el('div', { class: 'mb-6 flex items-center gap-4' }, [
+  const stat = (label: string, value: string, color: string) =>
     el('div', { class: 'rounded-lg border border-lab-700 bg-lab-950/50 px-4 py-2' }, [
-      el('span', { class: 'block text-[10px] uppercase text-lab-muted', text: t('quiz.score') }),
-      el('span', { class: 'font-mono text-xl font-bold text-accent', text: String(score) }),
-    ]),
-    el('div', { class: 'rounded-lg border border-lab-700 bg-lab-950/50 px-4 py-2' }, [
-      el('span', { class: 'block text-[10px] uppercase text-lab-muted', text: t('quiz.streak') }),
-      el('span', { class: 'font-mono text-xl font-bold text-valence', text: `×${streak}` }),
-    ]),
-    (() => {
-      const b = el('button', {
-        type: 'button',
-        class: 'btn-ghost ml-auto rounded-lg px-3 py-2 text-xs font-bold uppercase',
-        text: t('quiz.reset'),
-      });
-      b.addEventListener('click', () => {
-        score = 0;
-        streak = 0;
-        nextQuestion();
-      });
-      return b;
-    })(),
+      el('span', { class: 'block text-[10px] uppercase text-lab-muted', text: label }),
+      el('span', { class: `font-mono text-xl font-bold ${color}`, text: value }),
+    ]);
+
+  const resetBtn = el('button', {
+    type: 'button',
+    class: 'btn-ghost ml-auto rounded-lg px-3 py-2 text-xs font-bold uppercase',
+    text: t('quiz.reset'),
+  });
+  resetBtn.addEventListener('click', () => {
+    score = 0;
+    streak = 0;
+    nextQuestion();
+  });
+
+  const scoreBar = el('div', { class: 'mb-4 flex flex-wrap items-center gap-3' }, [
+    stat(t('quiz.score'), String(score), 'text-accent'),
+    stat(t('quiz.streak'), `×${streak}`, 'text-valence'),
+    stat(t('quiz.best'), String(best), 'text-white'),
+    resetBtn,
   ]);
 
-  const buttons: HTMLButtonElement[] = [];
+  const controls = el('div', { class: 'mb-6 flex flex-wrap items-center gap-2' }, [
+    el('span', { class: 'text-[10px] font-bold uppercase tracking-wide text-lab-muted', text: t('quiz.difficulty') }),
+    pill(t('quiz.easy'), difficulty === 'easy', () => {
+      difficulty = 'easy';
+      nextQuestion();
+    }),
+    pill(t('quiz.hard'), difficulty === 'hard', () => {
+      difficulty = 'hard';
+      nextQuestion();
+    }),
+    pill(t('quiz.timed'), timed, () => {
+      timed = !timed;
+      nextQuestion();
+    }),
+    timed && !answered
+      ? el('span', {
+          class: 'ml-auto font-mono text-sm font-bold text-valence',
+          text: `⏱ ${timeLeft}s`,
+        })
+      : el('span'),
+  ]);
+
   const optionGrid = el(
     'div',
     { class: 'grid gap-3 sm:grid-cols-2' },
     q.options.map((opt) => {
+      let extra = 'border-lab-700 bg-lab-900 hover:border-accent';
+      if (answered) {
+        if (opt === q.answer) extra = 'border-green-500 bg-green-500/15';
+        else if (opt === chosen) extra = 'border-red-500 bg-red-500/15';
+        else extra = 'border-lab-700 bg-lab-900 opacity-60';
+      }
       const b = el('button', {
         type: 'button',
-        class:
-          'rounded-lg border border-lab-700 bg-lab-900 px-4 py-3 text-left font-mono text-sm text-white transition-all hover:border-accent disabled:cursor-default',
-        'data-value': opt,
+        class: `rounded-lg border px-4 py-3 text-left font-mono text-sm text-white transition-all disabled:cursor-default ${extra}`,
+        disabled: answered,
         text: opt,
       }) as HTMLButtonElement;
-      b.addEventListener('click', () => onAnswer(opt, buttons));
-      buttons.push(b);
+      b.addEventListener('click', () => onAnswer(opt));
       return b;
     })
   );
@@ -204,6 +319,7 @@ function draw(): void {
   mount(
     host,
     scoreBar,
+    controls,
     el('div', { class: 'rounded-xl border border-lab-700 bg-lab-950/40 p-6' }, [
       el('p', { class: 'mb-5 text-lg font-medium text-white', text: q.prompt }),
       optionGrid,
@@ -217,4 +333,9 @@ export function renderQuiz(target: HTMLElement): void {
   host = target;
   if (!question) nextQuestion();
   else draw();
+}
+
+/** Stop the countdown when the quiz view is left, so it never ticks on a detached node. */
+export function pauseQuiz(): void {
+  clearTimer();
 }

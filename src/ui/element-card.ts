@@ -3,7 +3,49 @@ import { categoryColor, categoryLabel } from './category';
 import { t, elementName } from '../i18n';
 import { term } from './tooltip';
 import { valenceSummary } from './config-view';
+import { getElementData } from '../core/element-data';
+import type { StandardState } from '../core/types';
 import type { Selection } from './state';
+
+function stateLabel(state: StandardState | null): string {
+  if (state === 'solid') return t('card.stateSolid');
+  if (state === 'liquid') return t('card.stateLiquid');
+  if (state === 'gas') return t('card.stateGas');
+  return t('card.stateUnknown');
+}
+
+/** Kelvin → "1538 °C" (rounded), or "—" when unknown. */
+function tempC(kelvin: number | null): string {
+  return kelvin === null ? '—' : `${Math.round(kelvin - 273.15)} °C`;
+}
+
+function propItem(label: string, value: string): HTMLElement {
+  return el('div', { class: 'rounded-lg border border-lab-700 bg-lab-950/40 p-3' }, [
+    el('span', { class: 'mb-1 block text-[10px] font-bold uppercase text-lab-muted', text: label }),
+    el('span', { class: 'font-mono text-sm text-white', text: value }),
+  ]);
+}
+
+function physicalProperties(z: number): HTMLElement {
+  const d = getElementData(z);
+  const densityUnit = d.state === 'gas' ? 'g/L' : 'g/cm³';
+  const items: HTMLElement[] = [
+    propItem(t('card.state'), stateLabel(d.state)),
+    propItem(t('card.melting'), tempC(d.meltK)),
+    propItem(t('card.boiling'), tempC(d.boilK)),
+    propItem(t('card.density'), d.density === null ? '—' : `${d.density} ${densityUnit}`),
+    propItem(t('card.ionizationEnergy'), d.ionizationFirst === null ? '—' : `${d.ionizationFirst} kJ/mol`),
+  ];
+  if (d.discovery) items.push(propItem(t('card.discovery'), d.discovery));
+
+  return el('div', { class: 'mt-6' }, [
+    el('span', {
+      class: 'mb-2 block text-[10px] font-bold uppercase tracking-widest text-lab-muted',
+      text: t('card.propertiesTitle'),
+    }),
+    el('div', { class: 'grid grid-cols-2 gap-3 sm:grid-cols-3' }, items),
+  ]);
+}
 
 function stat(label: Node | string, value: Node | string, span = false): HTMLElement {
   return el(
@@ -126,5 +168,5 @@ export function renderElementCard(host: HTMLElement, sel: Selection): void {
     ),
   ]);
 
-  mount(host, header, grid);
+  mount(host, header, grid, physicalProperties(e.z));
 }

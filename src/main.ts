@@ -22,8 +22,21 @@ import { renderAtom } from './ui/atom-view';
 import { renderPeriodicTable } from './ui/periodic-table';
 import { renderAufbau } from './ui/aufbau-panel';
 import { renderCompare } from './ui/compare-view';
-import { renderQuiz } from './ui/quiz';
+import { renderQuiz, pauseQuiz } from './ui/quiz';
 import { downloadAtomPng } from './ui/snapshot';
+import { renderBehavior } from './ui/behavior';
+import { renderOrbitals } from './ui/orbitals-view';
+import { renderIons } from './ui/ions-view';
+import { applyTheme, getTheme, toggleTheme } from './ui/theme';
+
+const ICON = {
+  sun: 'M12 3v2m0 14v2m9-9h-2M5 12H3m15.36 6.36l-1.42-1.42M6.34 6.34L4.92 4.92m12.02 0l-1.42 1.42M6.34 17.66l-1.42 1.42M12 8a4 4 0 100 8 4 4 0 000-8z',
+  moon: 'M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z',
+  printer: 'M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v8H6v-8z',
+  download: 'M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1M12 3v13m0 0l-4-4m4 4l4-4',
+};
+
+let deferredPrompt: { prompt: () => void } | null = null;
 
 const LOGO_SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2.5"/><ellipse cx="12" cy="12" rx="10" ry="4.5"/><ellipse cx="12" cy="12" rx="10" ry="4.5" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4.5" transform="rotate(120 12 12)"/></svg>`;
 
@@ -92,10 +105,29 @@ function buildHeader(): HTMLElement {
     tab(t('nav.quiz'), state.view === 'quiz', () => setView('quiz')),
   ]);
 
+  const printBtn = iconButton(t('action.print'), ICON.printer, () => window.print());
+  printBtn.classList.add('hidden', 'sm:inline-flex');
+
+  const themeBtn = iconButton(t('action.theme'), getTheme() === 'dark' ? ICON.sun : ICON.moon, () => {
+    toggleTheme();
+    render();
+  });
+
+  const rightItems: HTMLElement[] = [tabs, printBtn, themeBtn];
+  if (deferredPrompt) {
+    const installBtn = iconButton(t('action.install'), ICON.download, () => {
+      deferredPrompt?.prompt();
+      deferredPrompt = null;
+      render();
+    });
+    rightItems.push(installBtn);
+  }
+  rightItems.push(createLanguageSwitcher());
+
   return el('nav', { class: 'sticky top-0 z-40 border-b border-lab-700 bg-lab-950/90 backdrop-blur-md' }, [
     el('div', { class: 'mx-auto flex h-16 max-w-6xl items-center justify-between gap-2 px-3 sm:gap-4 sm:px-6' }, [
       logo,
-      el('div', { class: 'flex items-center gap-2 sm:gap-3' }, [tabs, createLanguageSwitcher()]),
+      el('div', { class: 'flex items-center gap-2' }, rightItems),
     ]),
   ]);
 }
@@ -256,11 +288,42 @@ function buildShellTableSection(): HTMLElement {
 }
 
 function buildPeriodicSection(): HTMLElement {
-  const tableHost = el('div', { class: 'overflow-x-auto p-4 sm:p-6' });
+  const tableHost = el('div', { class: 'p-4 sm:p-6' });
   renderPeriodicTable(tableHost, getState().z);
   return el('section', { class: 'panel overflow-hidden' }, [
     sectionHeader(t('ptable.title'), t('ptable.subtitle')),
     tableHost,
+  ]);
+}
+
+function buildBehaviorSection(): HTMLElement | null {
+  const sel = getSelection();
+  if (!sel) return null;
+  const body = el('div', { class: 'p-6' });
+  renderBehavior(body, sel.element);
+  return el('section', { class: 'panel overflow-hidden border-l-4 border-accent' }, [
+    sectionHeader(t('behavior.title'), t('behavior.subtitle')),
+    body,
+  ]);
+}
+
+function buildOrbitalsSection(): HTMLElement | null {
+  const sel = getSelection();
+  if (!sel) return null;
+  const body = el('div', { class: 'p-6' });
+  renderOrbitals(body, sel.config);
+  return el('section', { class: 'panel overflow-hidden' }, [
+    sectionHeader(t('orbitals.title'), t('orbitals.subtitle')),
+    body,
+  ]);
+}
+
+function buildIonsSection(): HTMLElement {
+  const body = el('div', { class: 'p-6' });
+  renderIons(body, getState().z);
+  return el('section', { class: 'panel overflow-hidden' }, [
+    sectionHeader(t('ions.title'), t('ions.subtitle')),
+    body,
   ]);
 }
 
@@ -326,16 +389,24 @@ function buildDisclaimer(): HTMLElement {
 // ---------- Views ----------
 function buildLabView(): HTMLElement {
   // Single column: full-width search on top, then every section stacked.
-  return el('div', { class: 'space-y-6' }, [
+  const sections: Array<HTMLElement | null> = [
     buildSearchPanel(),
     buildHero(),
+    buildBehaviorSection(),
     buildShellTableSection(),
+    buildOrbitalsSection(),
+    buildIonsSection(),
     buildPeriodicSection(),
     buildAufbauSection(),
     buildCompareSection(),
     buildGlossarySection(),
     buildDisclaimer(),
-  ]);
+  ];
+  return el(
+    'div',
+    { class: 'space-y-6' },
+    sections.filter((s): s is HTMLElement => s !== null)
+  );
 }
 
 function buildSearchPanel(): HTMLElement {
@@ -395,19 +466,65 @@ function buildFooter(): HTMLElement {
 // ---------- Render root ----------
 function render(): void {
   const state = getState();
+  if (state.view !== 'quiz') pauseQuiz();
   mount(qs('#app-header'), buildHeader());
   mount(qs('#app'), state.view === 'quiz' ? buildQuizView() : buildLabView());
   mount(qs('#app-footer'), buildFooter());
 }
 
+// ---------- Shareable URLs (?z=) ----------
+let lastUrlZ: number | null = null;
+
+function readUrlZ(): number | null {
+  const p = new URLSearchParams(location.search).get('z');
+  const z = p ? Number(p) : NaN;
+  return Number.isInteger(z) && z >= 1 && z <= 118 ? z : null;
+}
+
+function syncUrl(z: number | null): void {
+  if (z === null || z === lastUrlZ) return;
+  lastUrlZ = z;
+  history.pushState({ z }, '', `?z=${z}`);
+}
+
+function registerServiceWorker(): void {
+  if (import.meta.env.PROD && 'serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('/sw.js').catch(() => {
+        /* offline support is best-effort */
+      });
+    });
+  }
+}
+
 function boot(): void {
+  applyTheme();
   document.documentElement.lang = getLocale();
   initTooltips();
+  registerServiceWorker();
+
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredPrompt = e as unknown as { prompt: () => void };
+    render();
+  });
+
   render();
   subscribe(render);
+  subscribe((s) => syncUrl(s.z));
   onLocaleChange(render);
-  // Initial selection for a rich first experience
-  selectElement(6); // Carbon
+
+  const initial = readUrlZ() ?? 6; // Carbon by default
+  lastUrlZ = initial; // avoid pushing a history entry for the initial state
+  selectElement(initial);
+
+  window.addEventListener('popstate', () => {
+    const z = readUrlZ();
+    if (z !== null) {
+      lastUrlZ = z; // applying from history: don't push again
+      selectElement(z);
+    }
+  });
 }
 
 boot();

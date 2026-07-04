@@ -40,7 +40,10 @@ export function buildAtomSvg(
       `<circle cx="${c}" cy="${c}" r="${r}" fill="none" stroke="#262626" stroke-width="1.4"/>`
     );
     const electrons: string[] = [];
-    const phase = i * (Math.PI / 5);
+    // Static mode: start every shell at the top (−90°) with equal spacing, so the
+    // whole atom is mirror-symmetric about the vertical axis. Dynamic mode keeps a
+    // small per-shell stagger so rotating shells stay visually distinct.
+    const phase = dynamic ? i * (Math.PI / 5) : -Math.PI / 2;
     for (let e = 0; e < count; e++) {
       const ang = (e / count) * Math.PI * 2 + phase;
       const x = c + Math.cos(ang) * r;

@@ -59,6 +59,39 @@
   --color-cat-actinide: #fb7185;
 }
 
+/* ====== Theme surfaces (light/dark) ======
+   The lab-* tokens are flipped under [data-theme="light"], which re-colours every
+   Tailwind lab-* utility at once. Panel/input surfaces use their own variables. */
+:root {
+  color-scheme: dark;
+  --panel-bg: rgba(20, 20, 20, 0.92);
+  --panel-border: rgba(255, 255, 255, 0.08);
+  --grid-line: rgba(130, 140, 160, 0.06);
+}
+:root[data-theme='light'] {
+  color-scheme: light;
+  --color-lab-950: #eef1f6;
+  --color-lab-900: #ffffff;
+  --color-lab-850: #f4f6f9;
+  --color-lab-800: #e9edf3;
+  --color-lab-700: #d6dce4;
+  --color-lab-600: #aab4c2;
+  --color-lab-text: #141a24;
+  --color-lab-muted: #55617a;
+  --panel-bg: rgba(255, 255, 255, 0.96);
+  --panel-border: rgba(15, 23, 42, 0.1);
+  --grid-line: rgba(30, 41, 59, 0.06);
+}
+/* In light mode, content white text becomes ink; text on accent stays white. */
+:root[data-theme='light'] .text-white {
+  color: var(--color-lab-text);
+}
+:root[data-theme='light'] .bg-accent,
+:root[data-theme='light'] .bg-blue-600,
+:root[data-theme='light'] .btn-primary {
+  color: #fff;
+}
+
 /* ====== Base ====== */
 @layer base {
   html {
@@ -102,8 +135,8 @@
   z-index: -1;
   background-size: 56px 56px;
   background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
   mask-image: radial-gradient(ellipse at 50% 0%, #000 40%, transparent 90%);
 }
 
@@ -111,8 +144,8 @@
 @layer components {
   /* Solid translucent surface (no backdrop-filter: lighter on mobile GPUs). */
   .panel {
-    background: rgba(20, 20, 20, 0.92);
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: var(--panel-bg);
+    border: 1px solid var(--panel-border);
     border-radius: 14px;
     box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
   }
@@ -157,7 +190,7 @@
   .field {
     background: var(--color-lab-900);
     border: 1px solid var(--color-lab-700);
-    color: #fff;
+    color: var(--color-lab-text);
     outline: none;
     transition:
       border-color 0.18s,
@@ -217,5 +250,40 @@
   *::after {
     transition-duration: 0.001ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+/* ====== Print: clean, light element sheet ====== */
+@media print {
+  #toast,
+  .tech-grid,
+  #app-header,
+  #app-footer,
+  [data-noprint] {
+    display: none !important;
+  }
+  body {
+    background: #fff !important;
+  }
+  :root {
+    --panel-bg: #fff;
+    --panel-border: #d0d0d0;
+    --grid-line: transparent;
+    --color-lab-950: #fff;
+    --color-lab-900: #fff;
+    --color-lab-850: #fafafa;
+    --color-lab-800: #f0f0f0;
+    --color-lab-700: #d8d8d8;
+    --color-lab-600: #b0b0b0;
+    --color-lab-text: #111;
+    --color-lab-muted: #555;
+  }
+  main {
+    max-width: 100% !important;
+    padding: 0 !important;
+  }
+  .panel {
+    box-shadow: none !important;
+    break-inside: avoid;
   }
 }
