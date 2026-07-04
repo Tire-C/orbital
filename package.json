@@ -1,7 +1,7 @@
 {
   "name": "orbital-pro",
   "private": true,
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Interactive atomic-structure lab: electron configuration, shells, subshells and the Bohr model for all 118 elements.",
   "type": "module",
   "scripts": {

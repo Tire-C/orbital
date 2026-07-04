@@ -4,6 +4,30 @@ All notable changes to this project are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 and the project adheres to [Semantic Versioning](https://semver.org/).
 
+## [1.1.0] — 2026-07-04
+
+Major educational and product expansion.
+
+### Added
+
+- Extended physical properties on the element card (state, melting/boiling points,
+  density, first ionization energy, discovery), sourced from a public dataset.
+- Chemical-behaviour panel: a short reactivity summary from category and valence.
+- Orbital box diagram (↑↓) illustrating Hund's rule and the Pauli principle, plus
+  an s/p/d/f orbital-shape gallery.
+- Ions and oxidation states: the electron configuration of common ions, computed
+  by a new engine module (cations remove from the highest shell; anions continue
+  the Madelung filling), with a curated oxidation-state table.
+- Periodic-table heatmap: colour by electronegativity, first ionization energy or
+  atomic mass, plus keyboard navigation with a roving tabindex.
+- Shareable element URLs (`?z=`) with browser back/forward support.
+- Light and dark themes with a persisted preference.
+- Installable PWA (web manifest + offline-first service worker) and a print stylesheet.
+- Quiz upgrade: a fourth question type (ions), easy/hard difficulty, a timed mode
+  and a persisted best score.
+- Symmetric electron layout for the static Bohr model (vertical mirror symmetry).
+- `sitemap.xml`; six new engine tests (ions, orbital occupancy, oxidation states).
+
 ## [1.0.0] — 2026-07-04
 
 First production release: a complete rewrite of the prototype into a
