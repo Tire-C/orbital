@@ -37,8 +37,6 @@ export const fr: Dict = {
   'config.copy': 'Copier',
   'config.copied': 'Configuration copiée dans le presse-papiers',
   'config.copyFailed': 'Échec de la copie',
-  'config.orderDisplay': 'Par couche (n)',
-  'config.orderFill': 'Ordre de remplissage',
   'config.valenceLabel': 'Électrons de valence',
   'config.valenceShellLabel': 'Couche de valence',
   'config.transitionNote':

@@ -20,7 +20,7 @@ function detectInitial(): Locale {
     const saved = localStorage.getItem(STORAGE_KEY);
     if (isLocale(saved)) return saved;
   } catch {
-    /* localStorage non disponibile */
+    /* localStorage unavailable */
   }
   const nav = navigator.language.slice(0, 2).toLowerCase();
   return isLocale(nav) ? nav : DEFAULT_LOCALE;
@@ -39,19 +39,19 @@ export function setLocale(locale: Locale): void {
   try {
     localStorage.setItem(STORAGE_KEY, locale);
   } catch {
-    /* ignora */
+    /* ignore */
   }
   document.documentElement.lang = locale;
   listeners.forEach((fn) => fn());
 }
 
-/** Registra un callback eseguito a ogni cambio di lingua. Ritorna la funzione di cleanup. */
+/** Register a callback run on every language change. Returns the cleanup function. */
 export function onLocaleChange(fn: () => void): () => void {
   listeners.add(fn);
   return () => listeners.delete(fn);
 }
 
-/** Traduce una chiave, con interpolazione opzionale di {segnaposto}. */
+/** Translate a key, with optional interpolation of {placeholders}. */
 export function t(key: TKey, params?: Record<string, string | number>): string {
   const template = DICTS[current][key] ?? DICTS[DEFAULT_LOCALE][key] ?? key;
   if (!params) return template;
@@ -60,7 +60,7 @@ export function t(key: TKey, params?: Record<string, string | number>): string {
   );
 }
 
-/** Nome dell'elemento (Z) nella lingua attiva. */
+/** Element name (Z) in the active language. */
 export function elementName(z: number): string {
   return ELEMENT_NAMES[current][z - 1] ?? ELEMENT_NAMES[DEFAULT_LOCALE][z - 1] ?? `#${z}`;
 }

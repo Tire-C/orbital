@@ -1,43 +1,39 @@
-# Licenza — Tutti i diritti riservati
+# License — All Rights Reserved
 
-**Copyright © 2026 Cheikh Tidiane Tireira. Tutti i diritti riservati.**
+**Copyright © 2026 Cheikh Tidiane Tireira. All rights reserved.**
 
-Questo software e il relativo codice sorgente, la documentazione, i contenuti
-grafici e i dati derivati ("il Software") sono di proprietà esclusiva
-dell'autore.
+This software, together with its source code, documentation, graphical assets
+and derived content (the "Software"), is the exclusive property of the author.
 
-## Divieti
+## Restrictions
 
-Salvo esplicito permesso scritto dell'autore, **non è consentito**:
+Unless the author grants explicit written permission, you may **not**:
 
-- copiare, clonare o riprodurre il Software, in tutto o in parte;
-- modificare, adattare, tradurre o creare opere derivate;
-- distribuire, sublicenziare, vendere, noleggiare o rendere altrimenti
-  disponibile il Software a terzi;
-- effettuare reverse engineering allo scopo di riprodurre la logica proprietaria;
-- rimuovere o alterare le note di copyright.
+- copy, clone or reproduce the Software, in whole or in part;
+- modify, adapt, translate or create derivative works;
+- distribute, sublicense, sell, rent or otherwise make the Software available to third parties;
+- reverse engineer the Software in order to reproduce its implementation;
+- remove or alter copyright notices.
 
-## Uso consentito
+## Permitted use
 
-La consultazione dell'applicazione tramite la demo pubblica è consentita per
-finalità educative e personali. Tale uso non trasferisce alcun diritto sul
-codice sorgente.
+Viewing the application through the public demo is permitted for educational and
+personal purposes. Such use does not transfer any rights to the source code.
 
-## Dati scientifici
+## Scientific data
 
-I dati scientifici (pesi atomici, configurazioni elettroniche, nomi degli
-elementi) provengono da fonti pubbliche e autorevoli (IUPAC, NIST) e non sono
-soggetti a copyright in quanto fatti. La presente licenza si applica al
-Software — codice, struttura, interfaccia e implementazione — non ai fatti
-scientifici in sé.
+The scientific data (atomic weights, electron configurations, element names)
+comes from public, authoritative sources (IUPAC, NIST) and is not subject to
+copyright, as it consists of facts. This license applies to the Software — code,
+structure, interface and implementation — not to the scientific facts themselves.
 
-## Assenza di garanzia
+## No warranty
 
-Il Software è fornito "così com'è", senza alcuna garanzia esplicita o implicita.
-L'autore non è responsabile per eventuali danni derivanti dall'uso del Software.
-Trattandosi di uno strumento didattico, i contenuti non sostituiscono fonti
-primarie per usi professionali o di ricerca.
+The Software is provided "as is", without warranty of any kind, express or
+implied. The author is not liable for any damage arising from its use. As an
+educational tool, its content is not a substitute for primary sources in
+professional or research use.
 
 ---
 
-Per richieste di licenza o permessi: **ctireira@gmail.com**
+For licensing or permission requests: **ctireira@gmail.com**

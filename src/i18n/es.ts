@@ -37,8 +37,6 @@ export const es: Dict = {
   'config.copy': 'Copiar',
   'config.copied': 'Configuración copiada al portapapeles',
   'config.copyFailed': 'No se pudo copiar',
-  'config.orderDisplay': 'Por capa (n)',
-  'config.orderFill': 'Orden de llenado',
   'config.valenceLabel': 'Electrones de valencia',
   'config.valenceShellLabel': 'Capa de valencia',
   'config.transitionNote':

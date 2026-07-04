@@ -3,7 +3,7 @@ import { MAX_Z, MIN_Z } from './constants';
 import { ELEMENT_NAMES } from '../i18n/element-names';
 import { LOCALES } from '../i18n/locale';
 
-/** Minuscole + rimozione di accenti/diacritici, per una ricerca tollerante nelle 4 lingue. */
+/** Lowercase + strip accents/diacritics, for lenient search across the four languages. */
 export function normalizeText(s: string): string {
   return s
     .normalize('NFD')
@@ -12,7 +12,7 @@ export function normalizeText(s: string): string {
     .toLowerCase();
 }
 
-// Indice nome normalizzato -> Z, costruito una volta su tutte le lingue.
+// Normalized-name -> Z index, built once across all languages.
 const nameIndex = new Map<string, number>();
 for (const locale of LOCALES) {
   ELEMENT_NAMES[locale].forEach((name, i) => {
@@ -21,7 +21,7 @@ for (const locale of LOCALES) {
   });
 }
 
-/** Risolve una query esatta: numero atomico, simbolo o nome completo in una qualsiasi delle 4 lingue. */
+/** Resolve an exact query: atomic number, symbol, or full name in any of the four languages. */
 export function resolveQuery(query: string): number | null {
   const q = normalizeText(query);
   if (!q) return null;
@@ -35,8 +35,8 @@ export function resolveQuery(query: string): number | null {
 }
 
 /**
- * Suggerimenti ordinati per pertinenza (simbolo esatto > nome esatto > prefissi > sottostringhe).
- * Ritorna numeri atomici unici.
+ * Suggestions ranked by relevance (exact symbol > exact name > prefixes > substrings).
+ * Returns unique atomic numbers.
  */
 export function suggest(query: string, limit = 8): number[] {
   const q = normalizeText(query);

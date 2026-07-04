@@ -1,7 +1,7 @@
-/** Lettera del sottoguscio (momento angolare orbitale). */
+/** Subshell letter (orbital angular momentum). */
 export type SubshellLetter = 's' | 'p' | 'd' | 'f';
 
-/** Categoria chimica (chiave neutra, tradotta dal layer i18n). */
+/** Chemical category (neutral key, translated by the i18n layer). */
 export type Category =
   | 'alkali-metal'
   | 'alkaline-earth'
@@ -17,14 +17,14 @@ export type Category =
 export interface ChemElement {
   z: number;
   symbol: string;
-  /** Peso atomico standard IUPAC 2021 abbreviato, oppure "[A]" (numero di massa dell'isotopo più stabile). */
+  /** Abbreviated IUPAC 2021 standard atomic weight, or "[A]" (mass number of the most stable isotope). */
   mass: string;
   category: Category;
-  /** Gruppo 1–18; null per le serie interne (lantanidi/attinidi), la cui attribuzione al gruppo 3 è dibattuta. */
+  /** Group 1-18; null for the inner series (lanthanides/actinides), whose group-3 assignment is debated. */
   group: number | null;
   period: number;
   block: SubshellLetter;
-  /** Elettronegatività di Pauling; null se non definita/misurata. */
+  /** Pauling electronegativity; null when undefined/unmeasured. */
   electronegativity: number | null;
 }
 
@@ -42,26 +42,26 @@ export interface NobleCore {
 
 export interface ElectronConfiguration {
   z: number;
-  /** Sottogusci occupati in ordine di riempimento (Madelung), eccezioni applicate. */
+  /** Occupied subshells in filling (Madelung) order, with exceptions applied. */
   fillOrder: Subshell[];
-  /** Sottogusci occupati ordinati per n crescente poi l (convenzione di visualizzazione NIST). */
+  /** Occupied subshells sorted by increasing n then l (NIST display convention). */
   display: Subshell[];
-  /** Elettroni per guscio, indice = n-1 (K, L, M, ...); senza zeri finali. */
+  /** Electrons per shell, index = n-1 (K, L, M, ...); trailing zeros removed. */
   shells: number[];
-  /** Gas nobile precedente per la notazione abbreviata; null per H e He. */
+  /** Preceding noble gas for the condensed notation; null for H and He. */
   nobleCore: NobleCore | null;
-  /** Sottogusci oltre il core, in ordine di visualizzazione. */
+  /** Subshells beyond the core, in display order. */
   outer: Subshell[];
-  /** Sottogusci oltre il core, in ordine di riempimento. */
+  /** Subshells beyond the core, in filling order. */
   outerFillOrder: Subshell[];
-  /** n del guscio più esterno occupato. */
+  /** n of the outermost occupied shell. */
   valenceShellN: number;
-  /** Elettroni nel guscio più esterno (definizione didattica; per i metalli di transizione vedi nota UI). */
+  /** Electrons in the outermost shell (teaching definition; see UI note for transition metals). */
   valenceElectrons: number;
-  /** Elettroni spaiati stimati con la regola di Hund applicata a ogni sottoguscio. */
+  /** Unpaired electrons estimated with Hund's rule applied to each subshell. */
   unpaired: number;
-  /** true se la configurazione reale devia dalla regola di Madelung. */
+  /** true when the real configuration deviates from the Madelung rule. */
   isException: boolean;
-  /** true per Z >= 104: configurazione prevista teoricamente, non misurata. */
+  /** true for Z >= 104: theoretically predicted configuration, not measured. */
   isPredicted: boolean;
 }

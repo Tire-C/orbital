@@ -1,6 +1,6 @@
 /**
- * Dizionario italiano: è il riferimento che definisce il tipo `Dict`.
- * Ogni altra lingua deve fornire ESATTAMENTE le stesse chiavi (verificato dal compilatore).
+ * Italian dictionary: the reference that defines the `Dict` type.
+ * Every other language must provide EXACTLY the same keys (enforced by the compiler).
  */
 export const it = {
   'app.title': 'Orbital Pro',
@@ -39,8 +39,6 @@ export const it = {
   'config.copy': 'Copia',
   'config.copied': 'Configurazione copiata negli appunti',
   'config.copyFailed': 'Copia non riuscita',
-  'config.orderDisplay': 'Ordine per guscio (n)',
-  'config.orderFill': 'Ordine di riempimento',
   'config.valenceLabel': 'Elettroni di valenza',
   'config.valenceShellLabel': 'Guscio di valenza',
   'config.transitionNote':

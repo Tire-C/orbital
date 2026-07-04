@@ -1,11 +1,11 @@
 /**
- * Eccezioni note alla regola di Madelung per gli stati fondamentali.
- * Fonte: NIST Atomic Spectra Database (configurazioni degli stati fondamentali)
- * e CRC Handbook of Chemistry and Physics.
+ * Known exceptions to the Madelung rule for ground states.
+ * Source: NIST Atomic Spectra Database (ground-state configurations)
+ * and the CRC Handbook of Chemistry and Physics.
  *
- * Ogni voce elenca i sottogusci che DIFFERISCONO dal riempimento base con il
- * valore assoluto finale. Lo 0 è significativo: azzera un sottoguscio che il
- * riempimento base avrebbe popolato (es. La: il 4f¹ base va rimosso).
+ * Each entry lists the subshells that DIFFER from the base filling, with the
+ * final absolute value. Zero is significant: it clears a subshell that the base
+ * filling would have populated (e.g. La: the base 4f1 must be removed).
  */
 export const EXCEPTIONS: Readonly<Record<number, Readonly<Record<string, number>>>> = {
   24: { '4s': 1, '3d': 5 }, // Cr

@@ -37,8 +37,6 @@ export const en: Dict = {
   'config.copy': 'Copy',
   'config.copied': 'Configuration copied to clipboard',
   'config.copyFailed': 'Copy failed',
-  'config.orderDisplay': 'By shell (n)',
-  'config.orderFill': 'Filling order',
   'config.valenceLabel': 'Valence electrons',
   'config.valenceShellLabel': 'Valence shell',
   'config.transitionNote':

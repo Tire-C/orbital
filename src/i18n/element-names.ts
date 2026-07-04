@@ -1,8 +1,8 @@
 import type { Locale } from './locale';
 
 /**
- * Nomi dei 118 elementi (indice = Z - 1) nelle quattro lingue supportate.
- * Nomenclatura: IUPAC e versioni linguistiche ufficiali correnti.
+ * Names of the 118 elements (index = Z - 1) in the four supported languages.
+ * Nomenclature: IUPAC and current official language versions.
  */
 export const ELEMENT_NAMES: Record<Locale, ReadonlyArray<string>> = {
   it: [

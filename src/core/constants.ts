@@ -2,7 +2,7 @@ import type { SubshellLetter } from './types';
 
 export const SUBSHELL_CAPACITY: Record<SubshellLetter, number> = { s: 2, p: 6, d: 10, f: 14 };
 
-/** Ordine di riempimento secondo la regola di Madelung (n + l crescente, poi n crescente). */
+/** Filling order per the Madelung rule (increasing n + l, then increasing n). */
 export const MADELUNG_ORDER: ReadonlyArray<{ n: number; l: SubshellLetter; capacity: number }> = [
   { n: 1, l: 's', capacity: 2 },
   { n: 2, l: 's', capacity: 2 },
@@ -27,7 +27,7 @@ export const MADELUNG_ORDER: ReadonlyArray<{ n: number; l: SubshellLetter; capac
 
 export const SHELL_LABELS = ['K', 'L', 'M', 'N', 'O', 'P', 'Q'] as const;
 
-/** Gas nobili in ordine crescente, per la notazione abbreviata. */
+/** Noble gases in increasing order, for the condensed notation. */
 export const NOBLE_GASES: ReadonlyArray<{ z: number; symbol: string }> = [
   { z: 2, symbol: 'He' },
   { z: 10, symbol: 'Ne' },
@@ -43,7 +43,7 @@ export const L_SORT: Record<SubshellLetter, number> = { s: 0, p: 1, d: 2, f: 3 }
 export const MIN_Z = 1;
 export const MAX_Z = 118;
 
-/** Da Z = 104 (Rf) in poi le configurazioni sono previsioni teoriche. */
+/** From Z = 104 (Rf) onwards the configurations are theoretical predictions. */
 export const FIRST_PREDICTED_Z = 104;
 
 const SUPERSCRIPTS: Record<string, string> = {
@@ -59,7 +59,7 @@ const SUPERSCRIPTS: Record<string, string> = {
   '9': '⁹',
 };
 
-/** Converte un intero in apici Unicode (per testo puro, es. copia negli appunti). */
+/** Convert an integer to Unicode superscripts (for plain text, e.g. clipboard copy). */
 export function toSuperscript(value: number): string {
   return String(value)
     .split('')

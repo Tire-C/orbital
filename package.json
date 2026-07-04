@@ -2,7 +2,7 @@
   "name": "orbital-pro",
   "private": true,
   "version": "1.0.0",
-  "description": "Laboratorio interattivo di struttura atomica: configurazione elettronica, gusci, sottogusci e modello di Bohr per i 118 elementi.",
+  "description": "Interactive atomic-structure lab: electron configuration, shells, subshells and the Bohr model for all 118 elements.",
   "type": "module",
   "scripts": {
     "dev": "vite",

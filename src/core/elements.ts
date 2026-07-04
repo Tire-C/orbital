@@ -1,12 +1,12 @@
 import type { Category, ChemElement, SubshellLetter } from './types';
 
 /**
- * Dataset dei 118 elementi.
- * - Masse: pesi atomici standard IUPAC 2021 (abbreviati); "[A]" = numero di massa
- *   dell'isotopo più stabile per gli elementi privi di composizione isotopica standard.
- * - Gruppo: null per lantanidi (57–71) e attinidi (89–103): l'attribuzione del
- *   gruppo 3 (La vs Lu, Ac vs Lr) è dibattuta; la tavola mostra l'intervallo.
- * - Elettronegatività: scala di Pauling; null dove non definita.
+ * Dataset of the 118 elements.
+ * - Masses: IUPAC 2021 standard atomic weights (abbreviated); "[A]" = mass number
+ *   of the most stable isotope for elements without a standard isotopic composition.
+ * - Group: null for lanthanides (57-71) and actinides (89-103): the group-3
+ *   assignment (La vs Lu, Ac vs Lr) is debated; the table shows the range.
+ * - Electronegativity: Pauling scale; null where undefined.
  */
 function el(
   z: number,
@@ -144,7 +144,7 @@ export const ELEMENTS: ReadonlyArray<ChemElement> = [
 
 export function getElement(z: number): ChemElement {
   const e = ELEMENTS[z - 1];
-  if (!e) throw new RangeError(`Numero atomico fuori intervallo: ${z}`);
+  if (!e) throw new RangeError(`Atomic number out of range: ${z}`);
   return e;
 }
 

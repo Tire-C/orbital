@@ -1,11 +1,11 @@
-# Dipendenze e build
+# Dependencies and build
 node_modules/
 dist/
 
 # Netlify
 .netlify/
 
-# Ambiente (mai committare segreti)
+# Environment (never commit secrets)
 .env
 .env.*
 *.local
@@ -17,6 +17,6 @@ dist/
 .DS_Store
 Thumbs.db
 
-# Log e coverage
+# Logs and coverage
 *.log
 coverage/

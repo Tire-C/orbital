@@ -29,13 +29,13 @@
     ORBITAL<tspan fill="#3b82f6" font-weight="300">PRO</tspan>
   </text>
   <text x="94" y="315" font-family="'Consolas', monospace" font-size="30" letter-spacing="6" fill="#a3a3a3">
-    LABORATORIO DI STRUTTURA ATOMICA
+    INTERACTIVE ATOMIC STRUCTURE LAB
   </text>
   <text x="94" y="410" font-family="'Segoe UI', Inter, sans-serif" font-size="30" fill="#e5e5e5">
-    Configurazione elettronica · Gusci · Aufbau
+    Electron configuration · Shells · Aufbau
   </text>
   <text x="94" y="452" font-family="'Segoe UI', Inter, sans-serif" font-size="30" fill="#e5e5e5">
-    Modello di Bohr · 118 elementi
+    Bohr model · 118 elements
   </text>
   <g transform="translate(94,520)">
     <rect width="150" height="40" rx="8" fill="#3b82f6" />

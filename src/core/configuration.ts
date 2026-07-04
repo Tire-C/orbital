@@ -15,7 +15,7 @@ function madelungIndex(n: number, l: SubshellLetter): number {
   return MADELUNG_ORDER.findIndex((o) => o.n === n && o.l === l);
 }
 
-/** Riempimento base secondo Madelung, senza eccezioni. Include sottogusci a 0 elettroni solo se toccati. */
+/** Base Madelung filling, without exceptions. Only includes subshells that get touched. */
 function baseFill(z: number): Map<string, Subshell> {
   const occ = new Map<string, Subshell>();
   let remaining = z;
@@ -29,13 +29,13 @@ function baseFill(z: number): Map<string, Subshell> {
 }
 
 /**
- * Calcola la configurazione elettronica dello stato fondamentale per 1 <= Z <= 118.
- * Riempimento di Madelung + eccezioni sperimentali (NIST); per Z >= 104 le
- * configurazioni sono previsioni teoriche (flag isPredicted).
+ * Compute the ground-state electron configuration for 1 <= Z <= 118.
+ * Madelung filling + experimental exceptions (NIST); for Z >= 104 the
+ * configurations are theoretical predictions (isPredicted flag).
  */
 export function getConfiguration(z: number): ElectronConfiguration {
   if (!Number.isInteger(z) || z < MIN_Z || z > MAX_Z) {
-    throw new RangeError(`Numero atomico fuori intervallo (1–118): ${z}`);
+    throw new RangeError(`Atomic number out of range (1-118): ${z}`);
   }
 
   const occ = baseFill(z);
@@ -49,7 +49,7 @@ export function getConfiguration(z: number): ElectronConfiguration {
     }
   }
 
-  // Liste ordinate, senza sottogusci vuoti
+  // Ordered lists, without empty subshells
   const fillOrder: Subshell[] = [];
   for (const orb of MADELUNG_ORDER) {
     const s = occ.get(`${orb.n}${orb.l}`);
@@ -57,7 +57,7 @@ export function getConfiguration(z: number): ElectronConfiguration {
   }
   const display = [...fillOrder].sort((a, b) => a.n - b.n || L_SORT[a.l] - L_SORT[b.l]);
 
-  // Gusci (K..Q), senza zeri finali
+  // Shells (K..Q), without trailing zeros
   const shellsRaw: number[] = [];
   for (const s of fillOrder) {
     shellsRaw[s.n - 1] = (shellsRaw[s.n - 1] ?? 0) + s.electrons;
@@ -65,7 +65,7 @@ export function getConfiguration(z: number): ElectronConfiguration {
   const shells = shellsRaw.map((v) => v ?? 0);
   while (shells.length > 0 && shells[shells.length - 1] === 0) shells.pop();
 
-  // Core gas nobile (il più grande con Z' < Z)
+  // Noble-gas core (the largest one with Z' < Z)
   const nobleCore = [...NOBLE_GASES].reverse().find((g) => g.z < z) ?? null;
   let coreLastIndex = -1;
   if (nobleCore) {
@@ -85,7 +85,7 @@ export function getConfiguration(z: number): ElectronConfiguration {
   const valenceShellN = shells.length;
   const valenceElectrons = shells[valenceShellN - 1] ?? 0;
 
-  // Elettroni spaiati: regola di Hund applicata a ogni sottoguscio parzialmente pieno
+  // Unpaired electrons: Hund's rule applied to each partially filled subshell
   let unpaired = 0;
   for (const s of fillOrder) {
     if (s.electrons > 0 && s.electrons < s.capacity) {
@@ -111,13 +111,13 @@ export function getConfiguration(z: number): ElectronConfiguration {
 }
 
 export interface FormatOptions {
-  /** 'display' = per n crescente (convenzione NIST); 'fill' = ordine di riempimento (Aufbau). */
+  /** 'display' = by increasing n (NIST convention); 'fill' = filling order (Aufbau). */
   order?: 'display' | 'fill';
-  /** true = notazione abbreviata con core del gas nobile. */
+  /** true = condensed notation with the noble-gas core. */
   noble?: boolean;
 }
 
-/** Rappresentazione testuale con apici Unicode, es. "[Ar] 3d¹⁰ 4s¹". */
+/** Text representation with Unicode superscripts, e.g. "[Ar] 3d¹⁰ 4s¹". */
 export function formatConfiguration(cfg: ElectronConfiguration, opts: FormatOptions = {}): string {
   const { order = 'display', noble = true } = opts;
   const parts: string[] = [];
@@ -134,10 +134,10 @@ export function formatConfiguration(cfg: ElectronConfiguration, opts: FormatOpti
   return parts.join(' ');
 }
 
-/** Configurazione base di Madelung (senza eccezioni), per il confronto didattico nel pannello Aufbau. */
+/** Base Madelung configuration (without exceptions), for the teaching comparison in the Aufbau panel. */
 export function getMadelungConfiguration(z: number): Subshell[] {
   if (!Number.isInteger(z) || z < MIN_Z || z > MAX_Z) {
-    throw new RangeError(`Numero atomico fuori intervallo (1–118): ${z}`);
+    throw new RangeError(`Atomic number out of range (1-118): ${z}`);
   }
   const occ = baseFill(z);
   const list: Subshell[] = [];

@@ -9,4 +9,6 @@ export const LOCALE_LABELS: Record<Locale, string> = {
   es: 'Español',
 };
 
-export const DEFAULT_LOCALE: Locale = 'it';
+// Ultimate fallback when the browser language is none of the four; auto-detection
+// still serves Italian/French/Spanish browsers their own language.
+export const DEFAULT_LOCALE: Locale = 'en';
