@@ -1,6 +1,6 @@
 @import 'tailwindcss';
 
-/* ====== Design tokens (identità "laboratorio" scientifica/futuristica) ====== */
+/* ====== Design tokens (scientific / futuristic "lab" identity) ====== */
 @theme {
   --color-lab-950: #050505;
   --color-lab-900: #0a0a0a;
@@ -38,7 +38,14 @@
   }
 }
 
-/* Colori di categoria: usati sia dalla tavola sia dai badge (una sola fonte di verità). */
+/* Electron shell rotation for the Bohr model (centred on the nucleus via transform-box). */
+@keyframes orbit-rotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Category colours: shared by the periodic table and the badges (single source of truth). */
 @theme {
   --color-cat-alkali-metal: #f97316;
   --color-cat-alkaline-earth: #eab308;
@@ -88,7 +95,7 @@
   }
 }
 
-/* Griglia tecnica di sfondo */
+/* Technical background grid */
 .tech-grid {
   position: fixed;
   inset: 0;
@@ -102,9 +109,9 @@
 
 /* ====== Componenti ====== */
 @layer components {
+  /* Solid translucent surface (no backdrop-filter: lighter on mobile GPUs). */
   .panel {
-    background: rgba(23, 23, 23, 0.72);
-    backdrop-filter: blur(16px);
+    background: rgba(20, 20, 20, 0.92);
     border: 1px solid rgba(255, 255, 255, 0.08);
     border-radius: 14px;
     box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
@@ -194,20 +201,20 @@
     color: #34d399;
   }
 
-  /* termine con tooltip nel glossario */
+  /* glossary term with tooltip */
   .term {
     border-bottom: 1px dotted var(--color-accent);
     cursor: help;
   }
 }
 
-/* ====== Accessibilità: rispetta prefers-reduced-motion ====== */
+/* ====== Accessibility: reduce transitions under prefers-reduced-motion ======
+   The orbital atom animation is an explicit, opt-out user choice (Static mode),
+   so it keeps running; only incidental transitions are shortened here. */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
-    animation-duration: 0.001ms !important;
-    animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
     scroll-behavior: auto !important;
   }

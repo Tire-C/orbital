@@ -13,7 +13,7 @@ let currentZ: number | null = null;
 let step = 0;
 let timer: number | undefined;
 
-/** Sottogusci del riempimento di Madelung (con conteggi) per l'elemento corrente. */
+/** Madelung filling subshells (with counts) for the current element. */
 function sequence(z: number) {
   return getMadelungConfiguration(z);
 }
@@ -218,7 +218,7 @@ function togglePlay(): void {
   draw();
 }
 
-/** Rende / aggiorna il pannello Aufbau per l'elemento selezionato (o il prompt se nullo). */
+/** Render / update the Aufbau panel for the selected element (or the prompt when null). */
 export function renderAufbau(target: HTMLElement, z: number | null): void {
   host = target;
   if (z !== currentZ) {

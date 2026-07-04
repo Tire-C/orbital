@@ -26,7 +26,7 @@ function subBar(letter: SubshellLetter, electrons: number, isValence: boolean): 
   );
 }
 
-/** Tabella "Matrice energetica": una riga per guscio n con occupazione dei sottogusci. */
+/** "Energy matrix" table: one row per shell n with subshell occupancy. */
 export function renderShellTable(tbody: HTMLElement, config: ElectronConfiguration): void {
   const rows: HTMLElement[] = [];
   const valenceN = config.valenceShellN;

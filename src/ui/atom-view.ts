@@ -2,24 +2,20 @@ import type { ElectronConfiguration } from '../core/types';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
 
-function prefersReducedMotion(): boolean {
-  return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-}
-
 interface AtomOptions {
   dynamic: boolean;
-  /** Forza il rendering statico (per lo snapshot PNG). */
-  forceStatic?: boolean;
 }
 
 /**
- * Costruisce il modello di Bohr 2D come stringa SVG scalabile.
- * Le orbite ruotano solo se dynamic && !prefers-reduced-motion.
+ * Build the 2D Bohr model as a scalable SVG string.
+ * When dynamic, each electron shell group carries a CSS rotation animation
+ * (transform-box: view-box centres the rotation on the nucleus). CSS keyframes
+ * are reliable across browsers and start automatically on insertion.
  */
 export function buildAtomSvg(
   config: ElectronConfiguration,
   symbol: string,
-  { dynamic, forceStatic = false }: AtomOptions
+  { dynamic }: AtomOptions
 ): string {
   const shells = config.shells;
   const maxShell = shells.length;
@@ -28,7 +24,6 @@ export function buildAtomSvg(
   const startRadius = 44;
   const size = (startRadius + Math.max(0, maxShell - 1) * spacing + 26) * 2;
   const c = size / 2;
-  const animate = dynamic && !forceStatic && !prefersReducedMotion();
 
   const parts: string[] = [];
   parts.push(
@@ -38,7 +33,6 @@ export function buildAtomSvg(
     `<defs><radialGradient id="nuc" cx="35%" cy="35%"><stop offset="0%" stop-color="#60a5fa"/><stop offset="100%" stop-color="#1e3a8a"/></radialGradient></defs>`
   );
 
-  // Orbite + elettroni
   shells.forEach((count, i) => {
     if (count === 0) return;
     const r = startRadius + i * spacing;
@@ -51,21 +45,22 @@ export function buildAtomSvg(
       const ang = (e / count) * Math.PI * 2 + phase;
       const x = c + Math.cos(ang) * r;
       const y = c + Math.sin(ang) * r;
-      const fill = animate ? '#38bdf8' : '#ffffff';
-      const stroke = animate ? '' : ' stroke="#3b82f6" stroke-width="1"';
-      electrons.push(`<circle cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="4"${stroke} fill="${fill}"/>`);
-    }
-    if (animate) {
-      const dur = 6 + i * 3;
-      parts.push(
-        `<g><animateTransform attributeName="transform" type="rotate" from="0 ${c} ${c}" to="360 ${c} ${c}" dur="${dur}s" repeatCount="indefinite"/>${electrons.join('')}</g>`
+      const fill = dynamic ? '#38bdf8' : '#ffffff';
+      const stroke = dynamic ? '' : ' stroke="#3b82f6" stroke-width="1"';
+      electrons.push(
+        `<circle cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="4"${stroke} fill="${fill}"/>`
       );
+    }
+    if (dynamic) {
+      const duration = 7 + i * 2.5;
+      const reverse = i % 2 === 1 ? ' reverse' : '';
+      const style = `transform-box:view-box;transform-origin:center;animation:orbit-rotate ${duration}s linear infinite${reverse}`;
+      parts.push(`<g class="orbit-shell" style="${style}">${electrons.join('')}</g>`);
     } else {
-      parts.push(`<g>${electrons.join('')}</g>`);
+      parts.push(`<g class="orbit-shell">${electrons.join('')}</g>`);
     }
   });
 
-  // Nucleo
   parts.push(`<circle cx="${c}" cy="${c}" r="${nucleusR}" fill="url(#nuc)"/>`);
   parts.push(
     `<text x="${c}" y="${c}" dy="0.35em" text-anchor="middle" fill="#fff" font-family="'JetBrains Mono Variable', monospace" font-size="${nucleusR}" font-weight="700">${symbol}</text>`
@@ -74,6 +69,7 @@ export function buildAtomSvg(
   return parts.join('');
 }
 
+/** Render the atom into `target`. Electron rotation (when dynamic) is driven by CSS. */
 export function renderAtom(
   target: HTMLElement,
   config: ElectronConfiguration,

@@ -8,7 +8,6 @@ import {
   getState,
   selectElement,
   setAtomDynamic,
-  setConfigOrder,
   setView,
   subscribe,
 } from './ui/state';
@@ -55,6 +54,7 @@ function sectionHeader(title: string, subtitle: string, extra?: HTMLElement): HT
 }
 
 // ---------- Header ----------
+// (all UI strings come from the i18n layer; comments in English)
 function buildHeader(): HTMLElement {
   const state = getState();
   const tab = (label: string, active: boolean, onClick: () => void) => {
@@ -72,10 +72,10 @@ function buildHeader(): HTMLElement {
 
   const logo = el('div', { class: 'flex items-center gap-3' }, [
     el('div', {
-      class: 'flex h-9 w-9 items-center justify-center rounded-lg bg-accent text-white shadow-lg',
+      class: 'flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-accent text-white shadow-lg',
       html: LOGO_SVG,
     }),
-    el('div', {}, [
+    el('div', { class: 'hidden sm:block' }, [
       el('h1', { class: 'text-lg font-bold leading-none text-white' }, [
         document.createTextNode('ORBITAL'),
         el('span', { class: 'font-light text-accent', text: 'PRO' }),
@@ -92,22 +92,22 @@ function buildHeader(): HTMLElement {
     tab(t('nav.quiz'), state.view === 'quiz', () => setView('quiz')),
   ]);
 
-  return el('nav', { class: 'sticky top-0 z-40 border-b border-lab-700 bg-lab-950/80 backdrop-blur-xl' }, [
-    el('div', { class: 'mx-auto flex h-16 max-w-[1600px] items-center justify-between gap-4 px-4 sm:px-6' }, [
+  return el('nav', { class: 'sticky top-0 z-40 border-b border-lab-700 bg-lab-950/90 backdrop-blur-md' }, [
+    el('div', { class: 'mx-auto flex h-16 max-w-6xl items-center justify-between gap-2 px-3 sm:gap-4 sm:px-6' }, [
       logo,
-      el('div', { class: 'flex items-center gap-3' }, [tabs, createLanguageSwitcher()]),
+      el('div', { class: 'flex items-center gap-2 sm:gap-3' }, [tabs, createLanguageSwitcher()]),
     ]),
   ]);
 }
 
-// ---------- Hero (scheda + atomo) ----------
+// ---------- Hero (element card + atom) ----------
 function buildHero(): HTMLElement {
   const sel = getSelection();
   const state = getState();
 
-  // Colonna sinistra: dati
+  // Left column: data
   const left = el('div', {
-    class: 'relative flex-1 border-b border-lab-700 bg-lab-900/30 p-6 sm:p-8 xl:border-b-0 xl:border-r',
+    class: 'relative flex-1 border-b border-lab-700 bg-lab-900/30 p-6 sm:p-8 lg:border-b-0 lg:border-r',
   });
 
   if (!sel) {
@@ -133,19 +133,14 @@ function buildHero(): HTMLElement {
     const chips = el('div', {
       class: 'flex min-h-[3rem] flex-wrap items-center gap-2 rounded-lg border border-lab-700 bg-lab-950/70 p-4',
     });
-    renderConfigChips(chips, sel.config, state.configOrder);
-
-    const orderToggle = el('div', { class: 'flex items-center rounded-lg border border-lab-700 bg-lab-900 p-0.5' }, [
-      orderBtn(t('config.orderDisplay'), state.configOrder === 'display', () => setConfigOrder('display')),
-      orderBtn(t('config.orderFill'), state.configOrder === 'fill', () => setConfigOrder('fill')),
-    ]);
+    renderConfigChips(chips, sel.config);
 
     const copyBtn = el('button', {
       type: 'button',
       class: 'text-[10px] font-bold uppercase tracking-wide text-lab-muted transition-colors hover:text-white',
       text: t('config.copy'),
     });
-    copyBtn.addEventListener('click', () => void copyConfiguration(sel.config, state.configOrder));
+    copyBtn.addEventListener('click', () => void copyConfiguration(sel.config));
 
     left.append(
       cardHost,
@@ -154,7 +149,7 @@ function buildHero(): HTMLElement {
           el('span', {
             class: 'text-[10px] font-bold uppercase tracking-widest text-accent',
           }, [term('noble', t('config.title'))]),
-          el('div', { class: 'flex items-center gap-3' }, [orderToggle, copyBtn]),
+          copyBtn,
         ]),
         chips,
       ])
@@ -167,10 +162,10 @@ function buildHero(): HTMLElement {
     }
   }
 
-  // Colonna destra: atomo
+  // Right column: atom
   const atomTarget = el('div', { class: 'flex h-full w-full items-center justify-center p-4' });
   const right = el('div', {
-    class: 'relative flex w-full flex-col border-t border-lab-700 bg-lab-950 xl:w-[480px] xl:border-t-0',
+    class: 'relative flex w-full flex-col border-t border-lab-700 bg-lab-950 lg:w-[440px] lg:border-t-0',
   });
 
   const modeToggle = el('div', { class: 'absolute left-4 top-4 z-10 flex items-center rounded-lg border border-lab-700 bg-lab-900 p-1' }, [
@@ -210,7 +205,7 @@ function buildHero(): HTMLElement {
     );
   }
 
-  return el('div', { class: 'panel flex flex-col overflow-hidden xl:flex-row' }, [left, right]);
+  return el('div', { class: 'panel flex flex-col overflow-hidden lg:flex-row' }, [left, right]);
 }
 
 function orderBtn(label: string, active: boolean, onClick: () => void): HTMLButtonElement {
@@ -226,7 +221,7 @@ function orderBtn(label: string, active: boolean, onClick: () => void): HTMLButt
   return b;
 }
 
-// ---------- Sezioni ----------
+// ---------- Sections ----------
 function buildShellTableSection(): HTMLElement {
   const sel = getSelection();
   const legend = el('div', { class: 'flex items-center gap-2 rounded-lg border border-valence/20 bg-valence/5 px-3 py-1.5' }, [
@@ -328,22 +323,11 @@ function buildDisclaimer(): HTMLElement {
   ]);
 }
 
-// ---------- Viste ----------
+// ---------- Views ----------
 function buildLabView(): HTMLElement {
-  const sidebar = el('aside', { class: 'space-y-6 lg:sticky lg:top-24' }, [
-    el('div', { class: 'panel border-t-2 border-accent p-6' }, [
-      el('label', { class: 'mb-4 flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-lab-muted' }, [
-        el('span', {
-          html: '<svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>',
-        }),
-        el('span', { text: t('search.label') }),
-      ]),
-      createSearchBox(),
-    ]),
-    buildSpecs(),
-  ]);
-
-  const mainCol = el('div', { class: 'space-y-6' }, [
+  // Single column: full-width search on top, then every section stacked.
+  return el('div', { class: 'space-y-6' }, [
+    buildSearchPanel(),
     buildHero(),
     buildShellTableSection(),
     buildPeriodicSection(),
@@ -352,26 +336,20 @@ function buildLabView(): HTMLElement {
     buildGlossarySection(),
     buildDisclaimer(),
   ]);
-
-  return el('div', { class: 'grid grid-cols-1 gap-6 lg:grid-cols-[320px_1fr] xl:grid-cols-[360px_1fr]' }, [
-    sidebar,
-    mainCol,
-  ]);
 }
 
-function buildSpecs(): HTMLElement {
-  const row = (label: string, value: string, accent = false) =>
-    el('li', { class: 'flex justify-between border-b border-lab-800 pb-2' }, [
-      el('span', { class: 'text-lab-muted', text: label }),
-      el('span', { class: accent ? 'text-accent' : 'text-white', text: value }),
-    ]);
-  return el('div', { class: 'panel hidden p-5 lg:block' }, [
-    el('h3', { class: 'mb-4 text-[10px] font-bold uppercase tracking-widest text-lab-muted', text: t('specs.title') }),
-    el('ul', { class: 'space-y-3 font-mono text-[11px]' }, [
-      row(t('specs.data'), t('specs.dataValue')),
-      row(t('specs.engine'), t('specs.engineValue'), true),
-      row(t('specs.range'), t('specs.rangeValue')),
+function buildSearchPanel(): HTMLElement {
+  return el('section', { class: 'panel border-t-2 border-accent p-5 sm:p-6' }, [
+    el('label', {
+      for: 'smart-input',
+      class: 'mb-3 flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-lab-muted',
+    }, [
+      el('span', {
+        html: '<svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>',
+      }),
+      el('span', { text: t('search.label') }),
     ]),
+    createSearchBox(),
   ]);
 }
 
@@ -388,9 +366,29 @@ function buildQuizView(): HTMLElement {
 
 function buildFooter(): HTMLElement {
   const year = new Date().getFullYear();
-  return el('footer', { class: 'mt-12 border-t border-lab-700 bg-lab-900/50 py-8 text-center' }, [
-    el('p', { class: 'text-[11px] font-medium text-lab-text', text: t('footer.rights', { year }) }),
-    el('p', { class: 'mt-1 text-[10px] font-mono uppercase tracking-widest text-lab-muted', text: t('footer.note') }),
+  const spec = (label: string, value: string, accent = false) =>
+    el('span', { class: 'inline-flex items-center gap-1.5' }, [
+      el('span', { class: 'text-lab-muted', text: label }),
+      el('span', { class: accent ? 'text-accent' : 'text-white', text: value }),
+    ]);
+  return el('footer', { class: 'mt-12 border-t border-lab-700 bg-lab-900/50 py-8' }, [
+    el('div', { class: 'mx-auto max-w-6xl px-4 text-center sm:px-6' }, [
+      el('div', {
+        class:
+          'mb-4 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 font-mono text-[11px]',
+      }, [
+        spec(t('specs.data'), t('specs.dataValue')),
+        el('span', { class: 'hidden text-lab-700 sm:inline', text: '·' }),
+        spec(t('specs.engine'), t('specs.engineValue'), true),
+        el('span', { class: 'hidden text-lab-700 sm:inline', text: '·' }),
+        spec(t('specs.range'), t('specs.rangeValue')),
+      ]),
+      el('p', { class: 'text-[11px] font-medium text-lab-text', text: t('footer.rights', { year }) }),
+      el('p', {
+        class: 'mt-1 text-[10px] font-mono uppercase tracking-widest text-lab-muted',
+        text: t('footer.note'),
+      }),
+    ]),
   ]);
 }
 
@@ -408,8 +406,8 @@ function boot(): void {
   render();
   subscribe(render);
   onLocaleChange(render);
-  // Selezione iniziale per una prima esperienza ricca
-  selectElement(6); // Carbonio
+  // Initial selection for a rich first experience
+  selectElement(6); // Carbon
 }
 
 boot();

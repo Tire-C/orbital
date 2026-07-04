@@ -10,7 +10,7 @@ interface Pos {
   row: number;
 }
 
-/** Posizione nella griglia principale (18 colonne). null = elemento del blocco f (righe separate). */
+/** Position in the main grid (18 columns). null = f-block element (separate rows). */
 function mainPos(e: ChemElement): Pos | null {
   if (e.z === 1) return { col: 1, row: 1 };
   if (e.z === 2) return { col: 18, row: 1 };
@@ -18,7 +18,7 @@ function mainPos(e: ChemElement): Pos | null {
   return { col: e.group, row: e.period };
 }
 
-/** Riga 9 = lantanidi, riga 10 = attinidi; colonne 3..17. */
+/** Row 9 = lanthanides, row 10 = actinides; columns 3..17. */
 function fBlockPos(e: ChemElement): Pos | null {
   if (e.z >= 57 && e.z <= 71) return { col: 3 + (e.z - 57), row: 9 };
   if (e.z >= 89 && e.z <= 103) return { col: 3 + (e.z - 89), row: 10 };
@@ -63,7 +63,7 @@ function placeholder(label: string, targetZ: number, pos: Pos): HTMLElement {
   return btn;
 }
 
-/** Rende la tavola periodica completa nel contenitore dato, evidenziando l'elemento attivo. */
+/** Render the full periodic table into the given container, highlighting the active element. */
 export function renderPeriodicTable(host: HTMLElement, activeZ: number | null): void {
   const grid = el('div', {
     class: 'grid gap-[3px]',
@@ -77,7 +77,7 @@ export function renderPeriodicTable(host: HTMLElement, activeZ: number | null): 
     const pos = mainPos(e) ?? fBlockPos(e);
     if (pos) grid.append(cell(e, pos, activeZ));
   }
-  // Segnaposti che collegano la tavola principale alle serie f
+  // Placeholders linking the main table to the f-block series
   grid.append(placeholder('57–71', 57, { col: 3, row: 6 }));
   grid.append(placeholder('89–103', 89, { col: 3, row: 7 }));
 

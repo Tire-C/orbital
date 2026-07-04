@@ -58,7 +58,7 @@ function hide(): void {
   if (tip) tip.style.opacity = '0';
 }
 
-/** Delega globale: attiva i tooltip su qualsiasi elemento .term[data-term], anche via tastiera. */
+/** Global delegation: enable tooltips on any .term[data-term] element, including via keyboard. */
 export function initTooltips(): void {
   document.addEventListener('pointerover', (e) => {
     const target = (e.target as HTMLElement)?.closest<HTMLElement>('.term[data-term]');
@@ -76,7 +76,7 @@ export function initTooltips(): void {
   window.addEventListener('scroll', hide, { passive: true });
 }
 
-/** Crea un termine di glossario con tooltip (parola sottolineata puntinata). */
+/** Create a glossary term with a tooltip (dotted-underlined word). */
 export function term(glossaryKey: keyof typeof GLOSSARY, label: string): HTMLElement {
   return el('span', {
     class: 'term',

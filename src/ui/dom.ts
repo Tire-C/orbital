@@ -1,4 +1,4 @@
-/** Piccole utility DOM tipizzate, per evitare una dipendenza da framework. */
+/** Small typed DOM helpers, to avoid a framework dependency. */
 
 type Attrs = Record<string, string | number | boolean | null | undefined>;
 

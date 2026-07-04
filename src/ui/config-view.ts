@@ -1,7 +1,6 @@
 import { el, mount } from './dom';
 import { formatConfiguration } from '../core/configuration';
 import { toSuperscript } from '../core/constants';
-import type { ConfigOrder } from './state';
 import type { ElectronConfiguration, Subshell } from '../core/types';
 import { t } from '../i18n';
 import { showToast } from './toast';
@@ -13,38 +12,29 @@ function chip(sub: Subshell, isValence: boolean): HTMLElement {
   ]);
 }
 
-/** Rende i "chip" di configurazione (core gas nobile + sottogusci), evidenziando la valenza. */
-export function renderConfigChips(
-  host: HTMLElement,
-  config: ElectronConfiguration,
-  order: ConfigOrder
-): void {
+/**
+ * Render the configuration "chips" (noble-gas core + subshells) in the standard
+ * by-shell (NIST) order, highlighting the valence shell. The filling order is
+ * demonstrated separately in the Aufbau panel.
+ */
+export function renderConfigChips(host: HTMLElement, config: ElectronConfiguration): void {
   const nodes: Node[] = [];
   if (config.nobleCore) {
     nodes.push(el('span', { class: 'config-noble', text: `[${config.nobleCore.symbol}]` }));
   }
-  const list = order === 'display' ? config.outer : config.outerFillOrder;
-  for (const sub of list) {
+  for (const sub of config.outer) {
     nodes.push(chip(sub, sub.n === config.valenceShellN));
   }
   mount(host, ...nodes);
 }
 
-/** Testo pieno per la copia negli appunti (con prefisso gas nobile). */
-export function configPlainText(config: ElectronConfiguration, order: ConfigOrder): string {
-  return formatConfiguration(config, { order });
-}
-
-export async function copyConfiguration(
-  config: ElectronConfiguration,
-  order: ConfigOrder
-): Promise<void> {
-  const text = configPlainText(config, order);
+export async function copyConfiguration(config: ElectronConfiguration): Promise<void> {
+  const text = formatConfiguration(config, { order: 'display' });
   try {
     await navigator.clipboard.writeText(text);
     showToast(t('config.copied'));
   } catch {
-    // Fallback per contesti senza Clipboard API
+    // Fallback for contexts without the Clipboard API
     const ta = el('textarea', { style: 'position:fixed;opacity:0' });
     ta.value = text;
     document.body.append(ta);
@@ -55,7 +45,7 @@ export async function copyConfiguration(
   }
 }
 
-/** Notazione completa di valenza, es. "3d¹⁰ 4s¹" evidenziata separatamente. */
+/** Full valence notation, e.g. "3d¹⁰ 4s¹" highlighted separately. */
 export function valenceSummary(config: ElectronConfiguration): string {
   return config.outer
     .filter((s) => s.n === config.valenceShellN)

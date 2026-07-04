@@ -2,7 +2,7 @@ import { el, qs } from './dom';
 
 let hideTimer: number | undefined;
 
-/** Mostra una notifica accessibile (aria-live) in alto a destra. */
+/** Show an accessible (aria-live) notification in the top-right corner. */
 export function showToast(message: string, variant: 'info' | 'error' = 'info'): void {
   const host = qs('#toast');
   const accent = variant === 'error' ? '#ef4444' : 'var(--color-accent)';

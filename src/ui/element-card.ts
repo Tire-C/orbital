@@ -32,7 +32,7 @@ function magneticText(sel: Selection): string {
   return `${t('card.paramagnetic')} · ${detail}`;
 }
 
-/** Rende l'intestazione della scheda elemento (simbolo, Z, nome, categoria, dati numerici). */
+/** Render the element card header (symbol, Z, name, category, numeric data). */
 export function renderElementCard(host: HTMLElement, sel: Selection): void {
   const { element: e, config } = sel;
   const color = categoryColor(e.category);

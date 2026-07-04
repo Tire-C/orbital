@@ -3,7 +3,6 @@ import { getElement } from '../core/elements';
 import type { ChemElement, ElectronConfiguration } from '../core/types';
 
 export type View = 'lab' | 'quiz';
-export type ConfigOrder = 'display' | 'fill';
 
 export interface Selection {
   element: ChemElement;
@@ -14,7 +13,6 @@ interface State {
   z: number | null;
   compareZ: number | null;
   atomDynamic: boolean;
-  configOrder: ConfigOrder;
   view: View;
 }
 
@@ -22,7 +20,6 @@ const state: State = {
   z: null,
   compareZ: null,
   atomDynamic: true,
-  configOrder: 'display',
   view: 'lab',
 };
 
@@ -42,7 +39,7 @@ export function getState(): Readonly<State> {
   return state;
 }
 
-/** Selezione primaria risolta (elemento + configurazione), o null se nulla è selezionato. */
+/** Resolved primary selection (element + configuration), or null when nothing is selected. */
 export function getSelection(): Selection | null {
   if (state.z === null) return null;
   return { element: getElement(state.z), config: getConfiguration(state.z) };
@@ -65,11 +62,6 @@ export function setCompare(z: number | null): void {
 
 export function setAtomDynamic(dynamic: boolean): void {
   state.atomDynamic = dynamic;
-  emit();
-}
-
-export function setConfigOrder(order: ConfigOrder): void {
-  state.configOrder = order;
   emit();
 }
 

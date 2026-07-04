@@ -47,7 +47,7 @@ function pickDistinct(count: number, exclude: Set<string>, gen: () => string): s
 }
 
 function makeConfigQuestion(): Question {
-  const z = randInt(86) + 1; // 1..86, elementi ben caratterizzati
+  const z = randInt(86) + 1; // 1..86, well-characterised elements
   const answer = elementName(z);
   const config = formatConfiguration(getConfiguration(z), { order: 'display', noble: true });
   const exclude = new Set<string>([answer]);
@@ -77,7 +77,7 @@ function makeNextSubshellQuestion(): Question {
 }
 
 function makeValenceQuestion(): Question {
-  // Gruppi principali: valenza chiara e insegnabile
+  // Main groups: clear, teachable valence
   const mainGroup = [1, 2, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18];
   let z = randInt(54) + 1;
   let guard = 0;
@@ -212,7 +212,7 @@ function draw(): void {
   );
 }
 
-/** Inizializza / ridisegna il quiz. Genera la prima domanda se non presente. */
+/** Initialise / redraw the quiz. Generates the first question if none exists. */
 export function renderQuiz(target: HTMLElement): void {
   host = target;
   if (!question) nextQuestion();

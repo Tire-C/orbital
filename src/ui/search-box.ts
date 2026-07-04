@@ -6,7 +6,7 @@ import { elementName, t } from '../i18n';
 import { selectElement } from './state';
 import { showToast } from './toast';
 
-/** Barra di ricerca con dropdown di suggerimenti e navigazione da tastiera. */
+/** Search box with a suggestions dropdown and keyboard navigation. */
 export function createSearchBox(): HTMLElement {
   const input = el('input', {
     type: 'text',
@@ -121,7 +121,8 @@ export function createSearchBox(): HTMLElement {
 
   const button = el('button', {
     type: 'button',
-    class: 'btn-primary mt-3 flex w-full items-center justify-center gap-2 rounded-lg py-3 shadow-lg',
+    class:
+      'btn-primary flex items-center justify-center gap-2 rounded-lg px-6 py-3 shadow-lg sm:w-auto',
     text: t('search.button'),
   });
   button.addEventListener('click', () => {
@@ -132,16 +133,18 @@ export function createSearchBox(): HTMLElement {
   });
 
   return el('div', {}, [
-    el('div', { class: 'relative' }, [
-      input,
-      el('div', {
-        class:
-          'pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 rounded border border-lab-700 px-1.5 text-[10px] text-lab-600',
-        text: '⏎',
-      }),
-      dropdown,
+    el('div', { class: 'flex flex-col gap-3 sm:flex-row' }, [
+      el('div', { class: 'relative flex-1' }, [
+        input,
+        el('div', {
+          class:
+            'pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 rounded border border-lab-700 px-1.5 text-[10px] text-lab-600',
+          text: '⏎',
+        }),
+        dropdown,
+      ]),
+      button,
     ]),
     el('p', { class: 'mt-2 text-[11px] text-lab-muted', text: t('search.hint') }),
-    button,
   ]);
 }

@@ -27,7 +27,7 @@ function column(sel: Selection): HTMLElement {
   const { element: e, config } = sel;
   const color = categoryColor(e.category);
   const chips = el('div', { class: 'flex flex-wrap items-center gap-2' });
-  renderConfigChips(chips, config, 'display');
+  renderConfigChips(chips, config);
 
   return el('div', { class: 'flex-1 rounded-xl border border-lab-700 bg-lab-950/40 p-5' }, [
     el('div', { class: 'mb-4 flex items-baseline gap-3' }, [
@@ -93,7 +93,7 @@ function picker(): HTMLElement {
   return wrap;
 }
 
-/** Rende la sezione di confronto: elemento primario a sinistra, secondo elemento (o picker) a destra. */
+/** Render the comparison section: primary element on the left, second element (or picker) on the right. */
 export function renderCompare(host: HTMLElement, primary: Selection | null, compareZ: number | null): void {
   if (!primary) {
     mount(host, el('p', { class: 'py-6 text-center text-sm text-lab-muted', text: t('standby.sub') }));

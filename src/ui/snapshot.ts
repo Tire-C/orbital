@@ -3,10 +3,10 @@ import { t } from '../i18n';
 import { showToast } from './toast';
 import type { Selection } from './state';
 
-/** Rasterizza il modello di Bohr (statico) in PNG e ne avvia il download, senza dipendenze esterne. */
+/** Rasterise the (static) Bohr model to PNG and trigger its download, with no external dependencies. */
 export function downloadAtomPng(sel: Selection): void {
   const size = 1000;
-  const svg = buildAtomSvg(sel.config, sel.element.symbol, { dynamic: false, forceStatic: true });
+  const svg = buildAtomSvg(sel.config, sel.element.symbol, { dynamic: false });
   const blob = new Blob([svg], { type: 'image/svg+xml;charset=utf-8' });
   const url = URL.createObjectURL(blob);
   const img = new Image();
