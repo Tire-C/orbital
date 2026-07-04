@@ -54,7 +54,7 @@ Live demo: **https://orbital-pro.netlify.app/**
 | Element card | Name, symbol, Z, group, period, category, atomic mass, electronegativity, block and isolated-atom magnetism. |
 | Electron configuration | Two views — by shell (NIST convention) and by filling order (Aufbau) — with noble-gas notation and clipboard copy. |
 | Energy matrix | Table of the shell (K–Q) and subshell (s/p/d/f) distribution, with the valence shell highlighted. |
-| Bohr model | Interactive (orbital/static) SVG; electrons rotate in orbital mode and sit in a symmetric layout when static. Exportable to PNG. |
+| Atom views | Three modes: **Orbiting** and **Static** Bohr models (SVG), plus a **Quantum** electron cloud — a 3D point cloud sampled from the real hydrogen-like orbital density \|ψ\|² (canvas 2D, quality Low/Medium/High, no WebGL). Orbital selector and PNG export. |
 | Physical properties | State at 25 °C, melting/boiling points, density, first ionization energy and discovery. |
 | Chemical behaviour | Short reactivity summary derived from the element's category and outer electrons. |
 | Orbital diagram | Box-and-arrow diagram (↑↓) showing Hund's rule and the Pauli principle, plus s/p/d/f shape gallery. |

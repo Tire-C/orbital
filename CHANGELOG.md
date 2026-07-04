@@ -4,6 +4,24 @@ All notable changes to this project are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 and the project adheres to [Semantic Versioning](https://semver.org/).
 
+## [1.2.0] — 2026-07-04
+
+### Added
+
+- Third atom visualisation — **Quantum** electron-cloud mode, alongside the existing
+  Orbiting and Static Bohr models. A 3D point cloud is sampled from the real
+  hydrogen-like orbital probability density |ψ|² (real spherical harmonics l = 0..3
+  with the correct nodal structure and hydrogenic radial nodes), projected to a 2D
+  canvas with depth shading and a slow rotation.
+  - Orbital selector: pick the subshell (default: the element's frontier subshell)
+    and the real orbital orientation (s; p_z/p_x/p_y; the five d; the seven f).
+  - Quality selector Low/Medium/High, auto-detected from the device — Low is a
+    static cloud (lightest), Medium/High rotate. Pure canvas 2D, no WebGL dependency,
+    so it runs on any machine; rotation pauses when the tab is hidden.
+  - PNG export of the cloud.
+- New pure engine module `wavefunction.ts` (radial function, real angular functions,
+  |ψ|² sampling) covered by 8 tests.
+
 ## [1.1.0] — 2026-07-04
 
 Major educational and product expansion.

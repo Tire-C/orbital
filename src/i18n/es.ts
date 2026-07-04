@@ -55,10 +55,17 @@ export const es: Dict = {
   'atom.title': 'Modelo de Bohr',
   'atom.modeDynamic': 'Orbital',
   'atom.modeStatic': 'Estático',
+  'atom.modeCloud': 'Cuántico',
   'atom.download': 'Descargar PNG',
   'atom.downloaded': 'Imagen descargada',
   'atom.disclaimer':
     'Modelo de Bohr simplificado con fines didácticos: los electrones reales ocupan orbitales cuánticos, no órbitas circulares.',
+  'atom.quality': 'Calidad',
+  'atom.qualityLow': 'Baja',
+  'atom.qualityMedium': 'Media',
+  'atom.qualityHigh': 'Alta',
+  'atom.cloudDisclaimer':
+    'Nube de probabilidad |ψ|² del orbital hidrogenoide (forma cualitativa para átomos polielectrónicos).',
 
   'ptable.title': 'Tabla periódica',
   'ptable.subtitle': 'Selecciona un elemento',

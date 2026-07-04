@@ -57,10 +57,17 @@ export const it = {
   'atom.title': 'Modello di Bohr',
   'atom.modeDynamic': 'Orbitale',
   'atom.modeStatic': 'Statico',
+  'atom.modeCloud': 'Quantistica',
   'atom.download': 'Scarica PNG',
   'atom.downloaded': 'Immagine scaricata',
   'atom.disclaimer':
     'Modello di Bohr semplificato a scopo didattico: gli elettroni reali occupano orbitali quantistici, non orbite circolari.',
+  'atom.quality': 'Qualità',
+  'atom.qualityLow': 'Bassa',
+  'atom.qualityMedium': 'Media',
+  'atom.qualityHigh': 'Alta',
+  'atom.cloudDisclaimer':
+    'Nube di probabilità |ψ|² dell’orbitale idrogenoide (forma qualitativa per gli atomi polielettronici).',
 
   'ptable.title': 'Tavola periodica',
   'ptable.subtitle': 'Seleziona un elemento',

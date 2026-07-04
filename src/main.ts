@@ -7,7 +7,7 @@ import {
   getSelection,
   getState,
   selectElement,
-  setAtomDynamic,
+  setAtomMode,
   setView,
   subscribe,
 } from './ui/state';
@@ -23,10 +23,11 @@ import { renderPeriodicTable } from './ui/periodic-table';
 import { renderAufbau } from './ui/aufbau-panel';
 import { renderCompare } from './ui/compare-view';
 import { renderQuiz, pauseQuiz } from './ui/quiz';
-import { downloadAtomPng } from './ui/snapshot';
+import { downloadAtomPng, downloadCloudPng } from './ui/snapshot';
 import { renderBehavior } from './ui/behavior';
 import { renderOrbitals } from './ui/orbitals-view';
 import { renderIons } from './ui/ions-view';
+import { renderElectronCloud, stopElectronCloud } from './ui/electron-cloud';
 import { applyTheme, getTheme, toggleTheme } from './ui/theme';
 
 const ICON = {
@@ -201,8 +202,9 @@ function buildHero(): HTMLElement {
   });
 
   const modeToggle = el('div', { class: 'absolute left-4 top-4 z-10 flex items-center rounded-lg border border-lab-700 bg-lab-900 p-1' }, [
-    orderBtn(t('atom.modeDynamic'), state.atomDynamic, () => setAtomDynamic(true)),
-    orderBtn(t('atom.modeStatic'), !state.atomDynamic, () => setAtomDynamic(false)),
+    orderBtn(t('atom.modeDynamic'), state.atomMode === 'orbit', () => setAtomMode('orbit')),
+    orderBtn(t('atom.modeStatic'), state.atomMode === 'static', () => setAtomMode('static')),
+    orderBtn(t('atom.modeCloud'), state.atomMode === 'cloud', () => setAtomMode('cloud')),
   ]);
 
   const downloadBtn = iconButton(
@@ -210,7 +212,9 @@ function buildHero(): HTMLElement {
     'M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z',
     () => {
       const s = getSelection();
-      if (s) downloadAtomPng(s);
+      if (!s) return;
+      if (getState().atomMode === 'cloud') downloadCloudPng(s);
+      else downloadAtomPng(s);
     }
   );
   const dlWrap = el('div', { class: 'absolute right-4 top-4 z-10' }, [downloadBtn]);
@@ -221,15 +225,20 @@ function buildHero(): HTMLElement {
     el('div', {
       class:
         'flex h-full min-h-[360px] w-full items-center justify-center bg-[radial-gradient(ellipse_at_center,rgba(59,130,246,0.08),transparent_70%)]',
-    }, [atomTarget]),
-    el('p', {
-      class: 'absolute bottom-3 left-0 w-full px-4 text-center text-[10px] leading-tight text-lab-600',
-      text: t('atom.disclaimer'),
-    })
+    }, [atomTarget])
   );
+  if (state.atomMode !== 'cloud') {
+    right.append(
+      el('p', {
+        class: 'absolute bottom-3 left-0 w-full px-4 text-center text-[10px] leading-tight text-lab-600',
+        text: t('atom.disclaimer'),
+      })
+    );
+  }
 
   if (sel) {
-    renderAtom(atomTarget, sel.config, sel.element.symbol, state.atomDynamic);
+    if (state.atomMode === 'cloud') renderElectronCloud(atomTarget, sel.config);
+    else renderAtom(atomTarget, sel.config, sel.element.symbol, state.atomMode === 'orbit');
   } else {
     downloadBtn.disabled = true;
     atomTarget.append(
@@ -467,6 +476,7 @@ function buildFooter(): HTMLElement {
 function render(): void {
   const state = getState();
   if (state.view !== 'quiz') pauseQuiz();
+  if (state.atomMode !== 'cloud' || state.view !== 'lab') stopElectronCloud();
   mount(qs('#app-header'), buildHeader());
   mount(qs('#app'), state.view === 'quiz' ? buildQuizView() : buildLabView());
   mount(qs('#app-footer'), buildFooter());

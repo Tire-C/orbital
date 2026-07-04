@@ -3,6 +3,7 @@ import { getElement } from '../core/elements';
 import type { ChemElement, ElectronConfiguration } from '../core/types';
 
 export type View = 'lab' | 'quiz';
+export type AtomMode = 'orbit' | 'static' | 'cloud';
 
 export interface Selection {
   element: ChemElement;
@@ -12,14 +13,14 @@ export interface Selection {
 interface State {
   z: number | null;
   compareZ: number | null;
-  atomDynamic: boolean;
+  atomMode: AtomMode;
   view: View;
 }
 
 const state: State = {
   z: null,
   compareZ: null,
-  atomDynamic: true,
+  atomMode: 'orbit',
   view: 'lab',
 };
 
@@ -60,8 +61,8 @@ export function setCompare(z: number | null): void {
   emit();
 }
 
-export function setAtomDynamic(dynamic: boolean): void {
-  state.atomDynamic = dynamic;
+export function setAtomMode(mode: AtomMode): void {
+  state.atomMode = mode;
   emit();
 }
 

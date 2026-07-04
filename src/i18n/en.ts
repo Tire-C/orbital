@@ -55,10 +55,17 @@ export const en: Dict = {
   'atom.title': 'Bohr model',
   'atom.modeDynamic': 'Orbiting',
   'atom.modeStatic': 'Static',
+  'atom.modeCloud': 'Quantum',
   'atom.download': 'Download PNG',
   'atom.downloaded': 'Image downloaded',
   'atom.disclaimer':
     'Simplified Bohr model for teaching: real electrons occupy quantum orbitals, not circular orbits.',
+  'atom.quality': 'Quality',
+  'atom.qualityLow': 'Low',
+  'atom.qualityMedium': 'Medium',
+  'atom.qualityHigh': 'High',
+  'atom.cloudDisclaimer':
+    'Probability cloud |ψ|² of the hydrogen-like orbital (shape is qualitative for many-electron atoms).',
 
   'ptable.title': 'Periodic table',
   'ptable.subtitle': 'Select an element',
