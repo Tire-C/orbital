@@ -1,0 +1,22 @@
+# Dipendenze e build
+node_modules/
+dist/
+
+# Netlify
+.netlify/
+
+# Ambiente (mai committare segreti)
+.env
+.env.*
+*.local
+
+# Editor / OS
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
+
+# Log e coverage
+*.log
+coverage/
