@@ -14,12 +14,12 @@
     <path d="M0 90 H1200 M0 180 H1200 M0 270 H1200 M0 360 H1200 M0 450 H1200 M0 540 H1200" />
     <path d="M120 0 V630 M240 0 V630 M360 0 V630 M480 0 V630 M600 0 V630 M720 0 V630 M840 0 V630 M960 0 V630 M1080 0 V630" />
   </g>
-  <g transform="translate(890,315)" fill="none" stroke="#3b82f6" stroke-width="3">
-    <ellipse rx="180" ry="70" />
-    <ellipse rx="180" ry="70" transform="rotate(60)" />
-    <ellipse rx="180" ry="70" transform="rotate(120)" />
-  </g>
-  <g transform="translate(890,315)">
+  <g transform="translate(1035,315) scale(0.82)">
+    <g fill="none" stroke="#3b82f6" stroke-width="4">
+      <ellipse rx="180" ry="70" />
+      <ellipse rx="180" ry="70" transform="rotate(60)" />
+      <ellipse rx="180" ry="70" transform="rotate(120)" />
+    </g>
     <circle r="34" fill="url(#nuc)" />
     <circle cx="180" cy="0" r="9" fill="#38bdf8" />
     <circle cx="-90" cy="156" r="9" fill="#38bdf8" transform="rotate(60)" />
