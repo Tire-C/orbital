@@ -52,7 +52,7 @@ Live demo: **https://orbital-pro.netlify.app/**
 |---|---|
 | Search | By atomic number, symbol or name, with live suggestions in the four languages. |
 | Element card | Name, symbol, Z, group, period, category, atomic mass, electronegativity, block and isolated-atom magnetism. |
-| Electron configuration | Two views — by shell (NIST convention) and by filling order (Aufbau) — with noble-gas notation and clipboard copy. |
+| Electron configuration | Condensed noble-gas notation in the standard by-shell (NIST) order, with one-click clipboard copy; the filling order is shown in the Aufbau panel. |
 | Energy matrix | Table of the shell (K–Q) and subshell (s/p/d/f) distribution, with the valence shell highlighted. |
 | Atom views | Three modes: **Orbiting** and **Static** Bohr models (SVG), plus a **Quantum** electron cloud — a 3D point cloud sampled from the real hydrogen-like orbital density \|ψ\|² (canvas 2D, quality Low/Medium/High, no WebGL). Orbital selector and PNG export. |
 | Physical properties | State at 25 °C, melting/boiling points, density, first ionization energy and discovery. |
@@ -149,11 +149,12 @@ npm run lint      # static analysis
 
 ## Testing
 
-The scientific engine is covered by 45 Vitest tests, which verify, among other things:
+The scientific engine is covered by 59 Vitest tests, which verify, among other things:
 
 - the invariant Σ electrons = Z for all 118 elements;
 - the NIST reference configurations for critical elements (H, C, O, Cr, Cu, Pd, Ag, La, Ce, Gd, Pt, Au, Ac, Th, Lr, Og, …);
 - noble-gas notation, shell distribution, valence and unpaired electrons;
+- ion configurations, orbital occupancy (Hund/Pauli), oxidation states and the hydrogen-like wavefunctions used by the electron cloud;
 - exact resolution and suggestions in the four languages.
 
 ```bash
